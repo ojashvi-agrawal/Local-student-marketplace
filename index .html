@@ -1,0 +1,3651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GLA Market — Premium Campus Marketplace | GLA University</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            midnight: {
+              950: '#071426',
+              900: '#0b1f3a',
+              800: '#102844',
+              700: '#1c395e',
+              border: '#243b57'
+            },
+            royal: {
+              600: '#2563eb',
+              500: '#3b82f6',
+              700: '#1d4ed8'
+            },
+            gold: {
+              400: '#e5ca8a',
+              500: '#d6b46a',
+              600: '#b89445',
+              700: '#96742e'
+            },
+            ivory: {
+              50: '#f5f3ee',
+              100: '#e6e3da'
+            },
+            silver: {
+              400: '#aab7c8',
+              500: '#8c9cb2'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #071426;
+      --bg-secondary: #0b1f3a;
+      --bg-card: #102844;
+      --accent-blue: #2563eb;
+      --accent-gold: #d6b46a;
+      --text-main: #f5f3ee;
+      --text-muted: #aab7c8;
+      --border-navy: #243b57;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #071426;
+      color: #f5f3ee;
+      overflow-x: hidden;
+    }
+    .gradient-hero-navy {
+      background: radial-gradient(circle at 80% 20%, rgba(214, 180, 106, 0.18) 0%, transparent 45%),
+                  radial-gradient(circle at 20% 80%, rgba(37, 99, 235, 0.25) 0%, transparent 50%),
+                  linear-gradient(135deg, #071426 0%, #0b1f3a 55%, #102844 100%);
+    }
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f5f3ee 0%, #e5ca8a 40%, #d6b46a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .gold-gradient-bg {
+      background: linear-gradient(135deg, #d6b46a 0%, #e5ca8a 50%, #b89445 100%);
+    }
+    .glass-navy-pill {
+      background: rgba(16, 40, 68, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid #243b57;
+    }
+    .card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 30px -8px rgba(37, 99, 235, 0.18), 0 8px 14px -6px rgba(0, 0, 0, 0.4);
+      border-color: #d6b46a;
+    }
+    /* Custom dark scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #071426; }
+    ::-webkit-scrollbar-thumb { background: #243b57; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #d6b46a; }
+
+    input[type="range"] {
+      accent-color: #d6b46a;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: slideInRight 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes spinFast {
+      to { transform: rotate(360deg); }
+    }
+    .spinner-icon {
+      animation: spinFast 0.65s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#071426] text-[#f5f3ee]">
+  <div id="app" class="flex-1 flex flex-col"></div>
+
+  <script>
+    // ==========================================
+    // 1. LUCIDE-STYLE SVG ICONS HELPER
+    // ==========================================
+    const Icons = {
+      Store: `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"/></svg>`,
+      Search: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>`,
+      PlusCircle: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>`,
+      MessageSquare: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+      Package: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>`,
+      ShieldAlert: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>`,
+      Sparkles: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/><path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/></svg>`,
+      User: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+      CheckCircle2: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`,
+      Flag: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>`,
+      Send: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`,
+      Trash2: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>`,
+      Edit3: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`,
+      Code2: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>`,
+      ArrowLeft: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>`,
+      Check: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      X: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>`,
+      Upload: `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>`,
+      MapPin: `<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>`,
+      Copy: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>`,
+      Bike: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>`,
+      ShoppingCart: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
+      Heart: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      HeartFilled: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="#d6b46a" stroke="#d6b46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+      Eye: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      EyeOff: `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.52 13.52 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`,
+      LogOut: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>`,
+      KeyRound: `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3.5"/></svg>`,
+      Spinner: `<svg class="spinner-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`,
+      Star: `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#d6b46a" stroke="#d6b46a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`
+    };
+
+    // ==========================================
+    // 2. LUXURY DARK NAVY & GOLD SVG ARTWORK GENERATOR
+    // ==========================================
+    function createProductArt(title, subtitle, theme, iconType) {
+      const palettes = {
+        bicycle1: ['#071426', '#0b1f3a', '#d6b46a'],
+        bicycle2: ['#090f22', '#102844', '#e5ca8a'],
+        bicycle3: ['#064e3b', '#0b1f3a', '#34d399'],
+        bicycle4: ['#31102f', '#0b1f3a', '#d6b46a'],
+        laptop1: ['#071426', '#102844', '#2563eb'],
+        laptop2: ['#0b1f3a', '#102844', '#d6b46a'],
+        book: ['#071426', '#102844', '#d6b46a'],
+        calc: ['#071426', '#0b1f3a', '#34d399'],
+        audio: ['#090f22', '#102844', '#d6b46a'],
+        furniture: ['#1c1917', '#0b1f3a', '#fb923c'],
+        sports: ['#064e3b', '#071426', '#d6b46a']
+      };
+      const [bg1, bg2, accent] = palettes[theme] || palettes.laptop1;
+
+      let illustration = '';
+      if (iconType === 'bicycle') {
+        illustration = `
+          <circle cx="210" cy="240" r="55" fill="none" stroke="${accent}" stroke-width="10" opacity="0.9"/>
+          <circle cx="210" cy="240" r="8" fill="#f5f3ee"/>
+          <circle cx="430" cy="240" r="55" fill="none" stroke="${accent}" stroke-width="10" opacity="0.9"/>
+          <circle cx="430" cy="240" r="8" fill="#f5f3ee"/>
+          <path d="M210 240 L285 150 L395 150 L315 240 Z" fill="none" stroke="#f5f3ee" stroke-width="10" stroke-linejoin="round"/>
+          <path d="M285 150 L265 120 M245 120 L285 120" stroke="#f5f3ee" stroke-width="10" stroke-linecap="round"/>
+          <path d="M395 150 L430 240 M380 120 L415 115" stroke="#f5f3ee" stroke-width="10" stroke-linecap="round"/>
+        `;
+      } else if (iconType === 'laptop') {
+        illustration = `
+          <rect x="200" y="105" width="240" height="150" rx="12" fill="#071426" stroke="${accent}" stroke-width="8"/>
+          <rect x="216" y="121" width="208" height="118" rx="4" fill="${bg2}" opacity="0.5"/>
+          <path d="M165 258 L475 258 L495 276 L145 276 Z" fill="#aab7c8"/>
+          <rect x="295" y="258" width="50" height="6" rx="3" fill="${accent}"/>
+        `;
+      } else if (iconType === 'book') {
+        illustration = `
+          <rect x="220" y="95" width="160" height="200" rx="10" fill="${accent}" opacity="0.9"/>
+          <rect x="235" y="95" width="155" height="200" rx="8" fill="#f5f3ee"/>
+          <rect x="248" y="95" width="150" height="200" rx="8" fill="#0b1f3a" stroke="${accent}" stroke-width="5"/>
+          <line x1="275" y1="145" x2="365" y2="145" stroke="#f5f3ee" stroke-width="8" stroke-linecap="round"/>
+          <line x1="275" y1="175" x2="345" y2="175" stroke="${accent}" stroke-width="6" stroke-linecap="round"/>
+        `;
+      } else if (iconType === 'calc') {
+        illustration = `
+          <rect x="245" y="80" width="150" height="225" rx="18" fill="#0b1f3a" stroke="${accent}" stroke-width="6"/>
+          <rect x="265" y="102" width="110" height="48" rx="6" fill="#a7f3d0"/>
+          <text x="365" y="135" font-family="monospace" font-size="22" font-weight="bold" fill="#064e3b" text-anchor="end">∫f(x)dx</text>
+          <g fill="#243b57">
+            <rect x="265" y="168" width="22" height="18" rx="4"/><rect x="294" y="168" width="22" height="18" rx="4"/><rect x="323" y="168" width="22" height="18" rx="4"/><rect x="352" y="168" width="22" height="18" rx="4" fill="${accent}"/>
+            <rect x="265" y="196" width="22" height="18" rx="4"/><rect x="294" y="196" width="22" height="18" rx="4"/><rect x="323" y="196" width="22" height="18" rx="4"/><rect x="352" y="196" width="22" height="18" rx="4" fill="${accent}"/>
+            <rect x="265" y="224" width="22" height="18" rx="4"/><rect x="294" y="224" width="22" height="18" rx="4"/><rect x="323" y="224" width="22" height="18" rx="4"/><rect x="352" y="224" width="22" height="46" rx="4" fill="#f5f3ee"/>
+            <rect x="265" y="252" width="51" height="18" rx="4"/><rect x="323" y="252" width="22" height="18" rx="4"/>
+          </g>
+        `;
+      } else if (iconType === 'audio') {
+        illustration = `
+          <path d="M230 215 V170 A90 90 0 0 1 410 170 V215" fill="none" stroke="#f5f3ee" stroke-width="14" stroke-linecap="round"/>
+          <rect x="210" y="190" width="38" height="75" rx="18" fill="${accent}" stroke="#f5f3ee" stroke-width="4"/>
+          <rect x="392" y="190" width="38" height="75" rx="18" fill="${accent}" stroke="#f5f3ee" stroke-width="4"/>
+        `;
+      } else if (iconType === 'furniture') {
+        illustration = `
+          <rect x="190" y="165" width="260" height="18" rx="6" fill="${accent}"/>
+          <rect x="210" y="183" width="14" height="105" rx="4" fill="#aab7c8"/>
+          <rect x="416" y="183" width="14" height="105" rx="4" fill="#aab7c8"/>
+          <rect x="285" y="105" width="70" height="58" rx="8" fill="#f5f3ee" opacity="0.85"/>
+        `;
+      } else {
+        illustration = `
+          <ellipse cx="320" cy="155" rx="65" ry="52" fill="none" stroke="#f5f3ee" stroke-width="8"/>
+          <path d="M275 120 L365 190 M265 145 L345 202 M295 108 L375 168 M365 120 L275 190 M345 108 L265 168 M375 145 L295 202" stroke="${accent}" stroke-width="3" opacity="0.75"/>
+          <line x1="320" y1="207" x2="320" y2="290" stroke="#f5f3ee" stroke-width="10" stroke-linecap="round"/>
+        `;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" width="640" height="420">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="640" height="420" fill="url(#g)"/>
+        <circle cx="540" cy="80" r="140" fill="${accent}" opacity="0.2"/>
+        <circle cx="90" cy="360" r="160" fill="${accent}" opacity="0.15"/>
+        ${illustration}
+        <rect x="24" y="24" width="195" height="32" rx="16" fill="rgba(214,180,106,0.18)" stroke="${accent}" stroke-width="1"/>
+        <text x="42" y="45" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="${accent}">GLA MARKET • LUXURY</text>
+        <text x="320" y="348" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#f5f3ee" text-anchor="middle">${title}</text>
+        <text x="320" y="376" font-family="Inter, sans-serif" font-size="14" font-weight="500" fill="#aab7c8" text-anchor="middle">${subtitle}</text>
+      </svg>`;
+
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // ==========================================
+    // 3. EXPANDED CATEGORIES & SAMPLE DATA
+    // ==========================================
+    const CATEGORIES = [
+      'All',
+      'Books & Study Materials',
+      'Laptops & Electronics',
+      'Mobile Accessories',
+      'Stationery',
+      'Hostel Essentials',
+      'Clothing & Fashion',
+      'Shoes & Bags',
+      'Sports Equipment',
+      'Gaming Accessories',
+      'Lab Equipment',
+      'Daily Use Products',
+      'Calculators & Engineering Tools',
+      'Bicycles',
+      'Furniture',
+      'Others'
+    ];
+
+    const CONDITIONS = ['All', 'New', 'Like New', 'Good', 'Fair'];
+
+    const INITIAL_LISTINGS = [
+      {
+        id: 'gla-item-101',
+        title: 'Hero Sprint Next 26T 21-Speed Geared MTB Bicycle',
+        category: 'Bicycles',
+        price: 4200,
+        rating: 4.9,
+        reviewsCount: 18,
+        condition: 'Like New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-24T10:30:00Z',
+        dateLabel: '2 hours ago',
+        seller: {
+          name: 'Aarav Sharma',
+          email: 'aarav.sharma_cs22@gla.ac.in',
+          hostel: 'Block C Boys Hostel, GLA Campus',
+          year: '3rd Year B.Tech CSE',
+          verified: true
+        },
+        description: 'Bought 7 months ago for commuting between hostel and Academic Block VII. Equipped with Shimano 21-speed thumb shifters, dual disc brakes, front suspension fork, bottle holder, and a heavy-duty number lock. Selling as I am shifting to final-year internship.',
+        images: [
+          createProductArt('Hero Sprint Next 26T MTB', '21-Speed Shimano • Dual Disc Brakes', 'bicycle1', 'bicycle'),
+          createProductArt('Hero Sprint — Side Frame View', 'Includes Heavy-Duty Combination Lock', 'bicycle2', 'bicycle')
+        ]
+      },
+      {
+        id: 'gla-item-102',
+        title: 'Firefox Bad Attitude 8 Single-Speed Campus Cycle',
+        category: 'Bicycles',
+        price: 3100,
+        rating: 4.7,
+        reviewsCount: 14,
+        condition: 'Good',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-23T15:10:00Z',
+        dateLabel: '1 day ago',
+        seller: {
+          name: 'Riya Verma',
+          email: 'riya.verma_ec23@gla.ac.in',
+          hostel: 'Sarojini Girls Hostel, GLA Campus',
+          year: '2nd Year B.Tech ECE',
+          verified: true
+        },
+        description: 'Super lightweight and zero-maintenance single-speed Firefox cycle. Recently serviced at the campus gate cycle shop with brand new brake pads and rear tire tube. Ideal for daily rides from hostel to library.',
+        images: [
+          createProductArt('Firefox Bad Attitude 8', 'Lightweight Steel Frame • Newly Serviced', 'bicycle2', 'bicycle')
+        ]
+      },
+      {
+        id: 'gla-item-103',
+        title: 'Btwin MyBike 26T White/Blue Hybrid Campus Cruiser',
+        category: 'Bicycles',
+        price: 2400,
+        rating: 4.5,
+        reviewsCount: 9,
+        condition: 'Good',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-21T09:00:00Z',
+        dateLabel: '3 days ago',
+        seller: {
+          name: 'Kunal Gupta',
+          email: 'kunal.gupta_me21@gla.ac.in',
+          hostel: 'Block A Hostel, GLA Campus',
+          year: '4th Year B.Tech ME',
+          verified: true
+        },
+        description: 'Decathlon Btwin MyBike in clean working condition. Comes with mudguards, bell, and rear carrier installed. Price is slightly negotiable for immediate pickup near Main Canteen.',
+        images: [
+          createProductArt('Decathlon Btwin MyBike', 'With Mudguards & Rear Carrier', 'bicycle3', 'bicycle')
+        ]
+      },
+      {
+        id: 'gla-item-104',
+        title: 'Hercules Roadeo A75 Geared Cycle (Budget Deal)',
+        category: 'Bicycles',
+        price: 1750,
+        rating: 4.3,
+        reviewsCount: 12,
+        condition: 'Fair',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-19T18:20:00Z',
+        dateLabel: '5 days ago',
+        seller: {
+          name: 'Devansh Mishra',
+          email: 'devansh.mishra_bba22@gla.ac.in',
+          hostel: 'Day Scholar (Mathura City)',
+          year: '3rd Year BBA',
+          verified: true
+        },
+        description: 'Urgent sale! Used for 2 years on campus. Minor cosmetic scratches on the frame, but brakes and chain work smoothly. Best budget bicycle for first-year students.',
+        images: [
+          createProductArt('Hercules Roadeo A75', 'Budget Friendly Campus Commuter', 'bicycle4', 'bicycle')
+        ]
+      },
+      {
+        id: 'gla-item-105',
+        title: 'Apple MacBook Air M1 (8GB RAM, 256GB SSD) Space Grey',
+        category: 'Laptops & Electronics',
+        price: 38500,
+        rating: 4.95,
+        reviewsCount: 32,
+        condition: 'Like New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-24T08:15:00Z',
+        dateLabel: '5 hours ago',
+        seller: {
+          name: 'Ojashvi Agrawal',
+          email: 'ojashvi.agrawal@gla.ac.in',
+          hostel: 'Academic Block III / Hostel Wing',
+          year: 'B.Tech CSE Student',
+          verified: true
+        },
+        description: 'MacBook Air M1 in pristine condition with 89% battery health. Includes original 30W USB-C power adapter, braided cable, and original box. Runs VS Code, Docker, React + Vite, and Java IDEs effortlessly all day without charging.',
+        images: [
+          createProductArt('MacBook Air M1 (8GB / 256GB)', '89% Battery Health • Original Box & Charger', 'laptop1', 'laptop'),
+          createProductArt('MacBook Air M1 — Keyboard & Screen', 'Zero Scratches • Space Grey', 'laptop2', 'laptop')
+        ]
+      },
+      {
+        id: 'gla-item-106',
+        title: 'Casio FX-991CW Non-Programmable Scientific Calculator',
+        category: 'Calculators & Engineering Tools',
+        price: 850,
+        rating: 4.9,
+        reviewsCount: 45,
+        condition: 'New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-22T14:40:00Z',
+        dateLabel: '2 days ago',
+        seller: {
+          name: 'Ojashvi Agrawal',
+          email: 'ojashvi.agrawal@gla.ac.in',
+          hostel: 'Academic Block III / Hostel Wing',
+          year: 'B.Tech CSE Student',
+          verified: true
+        },
+        description: 'Approved for GLA University mid-term and end-semester Engineering Mathematics & Numerical Methods exams. High-resolution natural textbook display, 540+ functions, hard slide case included.',
+        images: [
+          createProductArt('Casio FX-991CW ClassWiz', 'Exam Approved • 540+ Functions', 'calc', 'calc')
+        ]
+      },
+      {
+        id: 'gla-item-107',
+        title: 'B.Tech CSE 1st & 2nd Year Complete Book Combo (5 Books)',
+        category: 'Books & Study Materials',
+        price: 1100,
+        rating: 4.8,
+        reviewsCount: 22,
+        condition: 'Good',
+        status: 'Available',
+        featured: false,
+        trending: true,
+        createdAt: '2025-02-20T11:00:00Z',
+        dateLabel: '4 days ago',
+        seller: {
+          name: 'Ananya Saxena',
+          email: 'ananya.saxena_cs22@gla.ac.in',
+          hostel: 'Kalpana Chawla Hostel, GLA',
+          year: '3rd Year B.Tech CSE',
+          verified: true
+        },
+        description: 'Complete bundle: Let Us C (Yashavant Kanetkar), Data Structures Using C (Reema Thareja), Discrete Mathematics (Kenneth Rosen), Operating System Concepts (Galvin), and Engineering Physics. Clean pages with helpful exam highlights.',
+        images: [
+          createProductArt('B.Tech CSE 5-Book Bundle', 'DSA • OS • Discrete Math • Let Us C', 'book', 'book')
+        ]
+      },
+      {
+        id: 'gla-item-108',
+        title: 'Sony WH-CH720N Wireless Active Noise Cancelling Headphones',
+        category: 'Mobile Accessories',
+        price: 4500,
+        rating: 4.85,
+        reviewsCount: 19,
+        condition: 'Like New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-23T19:00:00Z',
+        dateLabel: 'Yesterday',
+        seller: {
+          name: 'Pranav Chauhan',
+          email: 'pranav.chauhan_cs23@gla.ac.in',
+          hostel: 'Block D Boys Hostel, GLA',
+          year: '2nd Year B.Tech CSE',
+          verified: true
+        },
+        description: 'Ultra-lightweight 192g ANC over-ear headphones. Perfect for blocking out hostel noise during coding marathons and DSA prep. 35-hour battery life, multipoint Bluetooth connection, AUX cable included.',
+        images: [
+          createProductArt('Sony WH-CH720N ANC Headphones', '35-Hr Battery • Hostel Study Essential', 'audio', 'audio')
+        ]
+      },
+      {
+        id: 'gla-item-109',
+        title: 'Ergonomic Foldable Wooden Hostel Bed Study Table + Lamp',
+        category: 'Hostel Essentials',
+        price: 650,
+        rating: 4.6,
+        reviewsCount: 28,
+        condition: 'Good',
+        status: 'Sold',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-18T12:00:00Z',
+        dateLabel: '6 days ago',
+        seller: {
+          name: 'Ojashvi Agrawal',
+          email: 'ojashvi.agrawal@gla.ac.in',
+          hostel: 'Academic Block III / Hostel Wing',
+          year: 'B.Tech CSE Student',
+          verified: true
+        },
+        description: 'Heavy-duty foldable laptop study table with cup holder, tablet slot, and USB rechargeable LED reading lamp. Fits up to 16-inch laptops comfortably.',
+        images: [
+          createProductArt('Foldable Hostel Study Desk', 'Includes Rechargeable LED Clip Lamp', 'furniture', 'furniture')
+        ]
+      },
+      {
+        id: 'gla-item-110',
+        title: 'Yonex Astrox Lite 27i Carbon Graphite Badminton Racquet Set',
+        category: 'Sports Equipment',
+        price: 1450,
+        rating: 4.75,
+        reviewsCount: 16,
+        condition: 'Like New',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-22T07:30:00Z',
+        dateLabel: '2 days ago',
+        seller: {
+          name: 'Harshvardhan Singh',
+          email: 'harsh.singh_ph22@gla.ac.in',
+          hostel: 'Block B Hostel, GLA',
+          year: '3rd Year B.Pharm',
+          verified: true
+        },
+        description: 'Full carbon graphite racquet (78g super light) strung at 26 lbs tension, plus full padded Yonex cover and 3 Mavis 350 nylon shuttlecocks.',
+        images: [
+          createProductArt('Yonex Astrox Lite 27i + Shuttles', '78g Carbon Graphite • Padded Cover', 'sports', 'sports')
+        ]
+      },
+      {
+        id: 'gla-item-111',
+        title: 'Cosmic Byte Interstellar RGB Mechanical Gaming Keyboard',
+        category: 'Gaming Accessories',
+        price: 1850,
+        rating: 4.8,
+        reviewsCount: 24,
+        condition: 'Like New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-24T06:00:00Z',
+        dateLabel: '6 hours ago',
+        seller: {
+          name: 'Rohan Sharma',
+          email: 'rohan.sharma_cs23@gla.ac.in',
+          hostel: 'Block C Boys Hostel, GLA',
+          year: '2nd Year B.Tech CSE',
+          verified: true
+        },
+        description: 'Outemu Red linear switches, per-key RGB backlighting, braided USB cable. Perfect for late-night hostel gaming sessions and fast typing.',
+        images: [
+          createProductArt('Cosmic Byte RGB Keyboard', 'Red Switches • Braided Cable', 'laptop1', 'laptop')
+        ]
+      },
+      {
+        id: 'gla-item-112',
+        title: 'Digital Multimeter & Circuit Breadboard Lab Kit',
+        category: 'Lab Equipment',
+        price: 720,
+        rating: 4.65,
+        reviewsCount: 11,
+        condition: 'Good',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-21T14:00:00Z',
+        dateLabel: '3 days ago',
+        seller: {
+          name: 'Pooja Pandey',
+          email: 'pooja.pandey_ec22@gla.ac.in',
+          hostel: 'Sarojini Girls Hostel, GLA',
+          year: '3rd Year B.Tech ECE',
+          verified: true
+        },
+        description: 'DT830D digital multimeter with probe leads, 830-point breadboard, jumper wire set, LEDs, and resistor pack. Required for ECE/EE basic electronics lab.',
+        images: [
+          createProductArt('ECE Digital Multimeter & Lab Kit', 'Complete Breadboard & Wire Set', 'calc', 'calc')
+        ]
+      },
+      {
+        id: 'gla-item-113',
+        title: 'Wildcraft 35L Waterproof Campus Laptop Backpack',
+        category: 'Shoes & Bags',
+        price: 980,
+        rating: 4.7,
+        reviewsCount: 30,
+        condition: 'Good',
+        status: 'Available',
+        featured: false,
+        trending: true,
+        createdAt: '2025-02-20T16:00:00Z',
+        dateLabel: '4 days ago',
+        seller: {
+          name: 'Karthik Rao',
+          email: 'karthik.rao_me23@gla.ac.in',
+          hostel: 'Block A Hostel, GLA',
+          year: '2nd Year B.Tech ME',
+          verified: true
+        },
+        description: 'Heavy duty 35-liter Wildcraft laptop bag with raincoat cover, 3 main compartments, and side mesh bottle holders. Fits 15.6-inch laptops easily.',
+        images: [
+          createProductArt('Wildcraft 35L Laptop Backpack', 'Raincover Included • 3 Compartments', 'furniture', 'furniture')
+        ]
+      },
+      {
+        id: 'gla-item-114',
+        title: 'GLA University Official Hoodie (Navy Blue, Size L)',
+        category: 'Clothing & Fashion',
+        price: 650,
+        rating: 4.85,
+        reviewsCount: 27,
+        condition: 'Like New',
+        status: 'Available',
+        featured: true,
+        trending: true,
+        createdAt: '2025-02-23T11:00:00Z',
+        dateLabel: 'Yesterday',
+        seller: {
+          name: 'Aditya Singh',
+          email: 'aditya.singh_cs24@gla.ac.in',
+          hostel: 'Block D Boys Hostel, GLA',
+          year: '1st Year B.Tech CSE',
+          verified: true
+        },
+        description: 'Warm fleece-lined GLA campus winter hoodie. Worn only 3-4 times. Clean condition with front kangaroo pocket.',
+        images: [
+          createProductArt('GLA Official Campus Hoodie', 'Fleece Lined • Size L', 'bicycle4', 'bicycle')
+        ]
+      },
+      {
+        id: 'gla-item-115',
+        title: 'Classmate Octane Gel Pen Pack + A4 Spiral Notebook Set',
+        category: 'Stationery',
+        price: 320,
+        rating: 4.9,
+        reviewsCount: 38,
+        condition: 'New',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-24T05:00:00Z',
+        dateLabel: '7 hours ago',
+        seller: {
+          name: 'Simran Kaur',
+          email: 'simran.kaur_bba23@gla.ac.in',
+          hostel: 'Kalpana Chawla Hostel',
+          year: '2nd Year BBA',
+          verified: true
+        },
+        description: 'Pack of 10 Classmate Octane Gel pens (Blue/Black) plus 3 unruled 300-page A4 spiral notebooks for lecture notes.',
+        images: [
+          createProductArt('Classmate Gel Pens + A4 Notebooks', '300-Page Spiral Note Books', 'book', 'book')
+        ]
+      },
+      {
+        id: 'gla-item-116',
+        title: 'Stainless Steel Insulated Hot & Cold Thermos Flask 1L',
+        category: 'Daily Use Products',
+        price: 490,
+        rating: 4.75,
+        reviewsCount: 21,
+        condition: 'New',
+        status: 'Available',
+        featured: false,
+        trending: false,
+        createdAt: '2025-02-22T17:00:00Z',
+        dateLabel: '2 days ago',
+        seller: {
+          name: 'Vikram Joshi',
+          email: 'vikram.joshi_ee22@gla.ac.in',
+          hostel: 'Block C Hostel, GLA',
+          year: '3rd Year B.Tech Electrical',
+          verified: true
+        },
+        description: 'Milton 24-hour double wall vacuum insulated 1000ml flask. Keeps drinking water chilled or tea warm during long academic block shifts.',
+        images: [
+          createProductArt('Milton 1L Thermos Flask', 'Hot & Cold 24-Hour Insulation', 'calc', 'calc')
+        ]
+      }
+    ];
+
+    const INITIAL_CHATS = [
+      {
+        id: 'chat-201',
+        listingId: 'gla-item-101',
+        listingTitle: 'Hero Sprint Next 26T 21-Speed Geared MTB Bicycle',
+        listingPrice: 4200,
+        listingImage: INITIAL_LISTINGS[0].images[0],
+        partnerName: 'Aarav Sharma',
+        partnerRole: 'Seller',
+        partnerEmail: 'aarav.sharma_cs22@gla.ac.in',
+        unreadCount: 1,
+        messages: [
+          {
+            id: 'm1',
+            sender: 'buyer', // Current logged-in student
+            text: 'Hi Aarav! Is the Hero Sprint 26T MTB still available? Can I test ride it near Academic Block VII after 4 PM?',
+            time: '3:15 PM'
+          },
+          {
+            id: 'm2',
+            sender: 'seller',
+            text: 'Hey Ojashvi! Yes, it is available. All 21 Shimano gears work smoothly. I finish my lab at 4:15 PM, let us meet outside Block VII entrance.',
+            time: '3:18 PM'
+          },
+          {
+            id: 'm3',
+            sender: 'seller',
+            text: 'I will also bring the combination lock and spare air pump along.',
+            time: '3:19 PM'
+          }
+        ]
+      }
+    ];
+
+    const INITIAL_REPORTS = [
+      {
+        id: 'rep-301',
+        listingId: 'gla-item-104',
+        listingTitle: 'Hercules Roadeo A75 Geared Cycle (Budget Deal)',
+        listingPrice: 1750,
+        listingCategory: 'Bicycles',
+        listingSeller: 'devansh.mishra_bba22@gla.ac.in',
+        listingImage: INITIAL_LISTINGS[3].images[0],
+        reason: 'Suspected duplicate post / Price verification needed',
+        reporterEmail: 'rohit.kumar_cs23@gla.ac.in',
+        reportedAt: 'Today, 11:20 AM',
+        status: 'Pending Review'
+      }
+    ];
+
+    const INITIAL_CART = [
+      {
+        listingId: 'gla-item-106',
+        title: 'Casio FX-991CW Non-Programmable Scientific Calculator',
+        price: 850,
+        image: INITIAL_LISTINGS[5].images[0],
+        quantity: 1,
+        seller: 'Ojashvi Agrawal'
+      }
+    ];
+
+    const INITIAL_ORDERS = [
+      {
+        id: 'ord-801',
+        date: '2025-02-23',
+        total: 850,
+        status: 'Handover Confirmed',
+        items: [
+          { title: 'Casio FX-991CW Scientific Calculator', quantity: 1, price: 850 }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // ==========================================
+    const STORAGE_KEY = 'gla_market_super300_v3';
+
+    function loadInitialState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return {
+            ...parsed,
+            activePage: 'home',
+            selectedListingId: parsed.listings?.[0]?.id || 'gla-item-101',
+            activeChatId: parsed.chats?.[0]?.id || 'chat-201',
+            editingListingId: null,
+            reportModalListingId: null,
+            cartModalOpen: false,
+            wishlistModalOpen: false,
+            codeModalOpen: false,
+            forgotPasswordModalOpen: false,
+            activeCodeTab: 'package.json',
+            showPasswordText: false,
+            authSubmitting: false,
+            toasts: []
+          };
+        }
+      } catch (e) {}
+      return {
+        activePage: 'home', // 'home' | 'create' | 'details' | 'mylistings' | 'chats' | 'auth' | 'moderation'
+        selectedListingId: 'gla-item-101',
+        editingListingId: null,
+        listings: INITIAL_LISTINGS,
+        chats: INITIAL_CHATS,
+        cart: INITIAL_CART,
+        wishlist: ['gla-item-101', 'gla-item-105', 'gla-item-108', 'gla-item-114'],
+        orders: INITIAL_ORDERS,
+        reports: INITIAL_REPORTS,
+        filters: {
+          search: '',
+          category: 'All',
+          condition: 'All',
+          maxPrice: 45000,
+          sortBy: 'newest'
+        },
+        auth: {
+          isAuthenticated: true,
+          isEmailVerified: true,
+          allowedDomain: 'gla.ac.in',
+          authTab: 'login', // 'login' | 'register' | 'profile' | 'forgot'
+          rememberMe: true,
+          user: {
+            name: 'Ojashvi Agrawal',
+            email: 'ojashvi.agrawal@gla.ac.in',
+            rollNo: '2415000892',
+            department: 'B.Tech CSE • GLA University, Mathura',
+            hostel: 'Academic Block III / Hostel Wing',
+            phone: '+91 98765 43210'
+          }
+        },
+        createForm: {
+          title: '',
+          category: 'Laptops & Electronics',
+          condition: 'Like New',
+          price: '',
+          description: '',
+          images: [
+            createProductArt('Campus Listing Preview', 'Ready to Publish on GLA Market', 'laptop2', 'laptop')
+          ],
+          aiGenerating: false
+        },
+        reportModalListingId: null,
+        cartModalOpen: false,
+        wishlistModalOpen: false,
+        codeModalOpen: false,
+        forgotPasswordModalOpen: false,
+        activeCodeTab: 'package.json',
+        showPasswordText: false,
+        authSubmitting: false,
+        toasts: []
+      };
+    }
+
+    let state = loadInitialState();
+
+    function saveState() {
+      try {
+        const persistable = {
+          listings: state.listings,
+          chats: state.chats,
+          cart: state.cart,
+          wishlist: state.wishlist,
+          orders: state.orders,
+          reports: state.reports,
+          filters: state.filters,
+          auth: state.auth,
+          createForm: state.createForm
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(persistable));
+      } catch (e) {}
+    }
+
+    function showToast(message, type = 'success') {
+      const id = 'toast-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
+      state.toasts.push({ id, message, type });
+      renderApp();
+      setTimeout(() => {
+        state.toasts = state.toasts.filter(t => t.id !== id);
+        renderApp();
+      }, 3600);
+    }
+
+    function formatINR(amount) {
+      const num = Number(amount) || 0;
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    // ==========================================
+    // 5. NAVIGATION & CONTROLLERS
+    // ==========================================
+    function navigateTo(page, options = {}) {
+      if (options.listingId) {
+        state.selectedListingId = options.listingId;
+      }
+      if (options.chatId) {
+        state.activeChatId = options.chatId;
+        const chat = state.chats.find(c => c.id === options.chatId);
+        if (chat) chat.unreadCount = 0;
+      }
+      if (page === 'create' && !options.keepEdit) {
+        state.editingListingId = null;
+      }
+      state.activePage = page;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      saveState();
+      renderApp();
+    }
+
+    function resetDemoData() {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      state = loadInitialState();
+      showToast('Marketplace data & catalog restored to defaults!', 'info');
+      renderApp();
+    }
+
+    // ==========================================
+    // 6. CART & WISHLIST MANAGERS
+    // ==========================================
+    function toggleWishlist(listingId) {
+      const idx = state.wishlist.indexOf(listingId);
+      const item = state.listings.find(l => l.id === listingId);
+      if (idx !== -1) {
+        state.wishlist.splice(idx, 1);
+        showToast(`Removed "${item ? item.title : 'Item'}" from your wishlist.`, 'info');
+      } else {
+        state.wishlist.push(listingId);
+        showToast(`Added "${item ? item.title : 'Item'}" to your wishlist!`, 'success');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function addToCart(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+
+      if (item.status === 'Sold') {
+        showToast('This item is marked as Sold.', 'error');
+        return;
+      }
+
+      const existing = state.cart.find(c => c.listingId === listingId);
+      if (existing) {
+        existing.quantity += 1;
+        showToast(`Increased quantity for "${item.title}" in cart (${existing.quantity})!`, 'info');
+      } else {
+        state.cart.push({
+          listingId: item.id,
+          title: item.title,
+          price: item.price,
+          image: item.images[0],
+          quantity: 1,
+          seller: item.seller.name
+        });
+        showToast(`Added "${item.title}" to your Campus Shopping Cart!`, 'success');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function updateCartQuantity(listingId, delta) {
+      const idx = state.cart.findIndex(c => c.listingId === listingId);
+      if (idx !== -1) {
+        state.cart[idx].quantity += delta;
+        if (state.cart[idx].quantity <= 0) {
+          state.cart.splice(idx, 1);
+          showToast('Item removed from cart.', 'info');
+        }
+        saveState();
+        renderApp();
+      }
+    }
+
+    function removeFromCart(listingId) {
+      state.cart = state.cart.filter(c => c.listingId !== listingId);
+      saveState();
+      showToast('Item removed from cart.', 'info');
+      renderApp();
+    }
+
+    function clearCart() {
+      state.cart = [];
+      saveState();
+      showToast('Cart cleared.', 'info');
+      renderApp();
+    }
+
+    function handleCheckoutOrder() {
+      if (!state.cart.length) return;
+      const totalAmount = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const newOrder = {
+        id: 'ord-' + Date.now().toString().slice(-4),
+        date: new Date().toISOString().split('T')[0],
+        total: totalAmount,
+        status: 'Campus Pickup Reserved',
+        items: [...state.cart]
+      };
+      state.orders.unshift(newOrder);
+      showToast(`Order Placed! Pickup request generated for ${formatINR(totalAmount)}.`, 'success');
+      state.cart = [];
+      state.cartModalOpen = false;
+      saveState();
+      navigateTo('auth');
+    }
+
+    // ==========================================
+    // 7. COMPONENT RENDERERS (DARK NAVY THEME)
+    // ==========================================
+    function renderNavbar() {
+      const totalUnread = state.chats.reduce((acc, c) => acc + (c.unreadCount || 0), 0);
+      const pendingReports = state.reports.filter(r => r.status === 'Pending Review').length;
+      const myCount = state.listings.filter(l => l.seller.email === state.auth.user.email).length;
+      const cartTotalCount = state.cart.reduce((acc, item) => acc + (item.quantity || 1), 0);
+      const wishlistCount = state.wishlist.length;
+
+      const navItems = [
+        { id: 'home', label: 'Home & Browse', icon: Icons.Store },
+        { id: 'create', label: 'Sell Item', icon: Icons.PlusCircle },
+        { id: 'mylistings', label: 'My Listings', icon: Icons.Package, badge: myCount },
+        { id: 'chats', label: 'Chats', icon: Icons.MessageSquare, badge: totalUnread },
+        { id: 'moderation', label: 'Moderation', icon: Icons.ShieldAlert, badge: pendingReports }
+      ];
+
+      return `
+        <header class="sticky top-0 z-40 bg-[#071426]/95 backdrop-blur-md border-b border-[#243b57] text-[#f5f3ee]">
+          <!-- Top Promo / Announcement Bar -->
+          <div class="bg-gradient-to-r from-[#0b1f3a] via-[#102844] to-[#071426] text-[#f5f3ee] text-xs py-1.5 px-4 border-b border-[#243b57]">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-full bg-[#d6b46a]/20 text-[#d6b46a] font-semibold tracking-wide uppercase text-[10px] border border-[#d6b46a]/30">SUPER 300 PROMPTATHON</span>
+                <span class="font-medium">GLA Market — Premium Campus Marketplace for <code class="bg-[#071426] text-[#d6b46a] px-1.5 py-0.5 rounded border border-[#243b57]">@${state.auth.allowedDomain}</code></span>
+                <span class="hidden md:inline text-[#aab7c8]">• Verified Student Handover</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <button onclick="openCodeModal()" class="underline hover:text-[#d6b46a] font-semibold flex items-center gap-1 cursor-pointer">
+                  ${Icons.Code2} React + Vite Source & README
+                </button>
+                <span class="text-[#243b57]">|</span>
+                <button onclick="resetDemoData()" class="hover:text-[#d6b46a] underline cursor-pointer">Reset Catalog</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Main Header -->
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group cursor-pointer focus:outline-none">
+              <div class="w-10 h-10 rounded-xl gold-gradient-bg flex items-center justify-center text-[#071426] shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+                ${Icons.Store}
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="font-extrabold text-lg tracking-tight text-[#f5f3ee]">GLA <span class="text-[#d6b46a]">MARKET</span></span>
+                  <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Verified</span>
+                </div>
+                <p class="text-[11px] text-[#aab7c8] leading-none">GLA University, Mathura</p>
+              </div>
+            </button>
+
+            <!-- Navigation Links -->
+            <nav class="hidden lg:flex items-center gap-1">
+              ${navItems.map(item => {
+                const active = state.activePage === item.id;
+                return `
+                  <button
+                    onclick="navigateTo('${item.id}')"
+                    class="px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-2 transition cursor-pointer ${
+                      active
+                        ? 'bg-[#102844] text-[#d6b46a] border border-[#d6b46a]/50 shadow-md'
+                        : 'text-[#aab7c8] hover:text-[#f5f3ee] hover:bg-[#0b1f3a]'
+                    }"
+                  >
+                    ${item.icon}
+                    <span>${item.label}</span>
+                    ${item.badge ? `<span class="px-1.5 py-0.2 text-[11px] font-bold rounded-full ${active ? 'bg-[#d6b46a] text-[#071426]' : 'bg-[#2563eb] text-white'}">${item.badge}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </nav>
+
+            <!-- Wishlist / Cart / Auth Action Buttons -->
+            <div class="flex items-center gap-2">
+              <!-- Wishlist Trigger -->
+              <button
+                onclick="state.wishlistModalOpen = true; renderApp();"
+                class="relative p-2.5 rounded-xl bg-[#0b1f3a] hover:bg-[#102844] border border-[#243b57] text-[#f5f3ee] transition cursor-pointer flex items-center gap-1.5"
+                title="View Wishlist"
+              >
+                ${Icons.Heart}
+                <span class="hidden sm:inline text-xs font-semibold">Wishlist</span>
+                ${wishlistCount > 0 ? `
+                  <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#d6b46a] text-[#071426]">
+                    ${wishlistCount}
+                  </span>
+                ` : ''}
+              </button>
+
+              <!-- Cart Trigger -->
+              <button
+                onclick="state.cartModalOpen = true; renderApp();"
+                class="relative p-2.5 rounded-xl bg-[#0b1f3a] hover:bg-[#102844] border border-[#243b57] text-[#f5f3ee] transition cursor-pointer flex items-center gap-1.5"
+                title="View Cart"
+              >
+                ${Icons.ShoppingCart}
+                <span class="hidden sm:inline text-xs font-semibold">Cart</span>
+                ${cartTotalCount > 0 ? `
+                  <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-[#2563eb] text-white">
+                    ${cartTotalCount}
+                  </span>
+                ` : ''}
+              </button>
+
+              ${state.auth.isAuthenticated ? `
+                <button
+                  onclick="navigateTo('auth')"
+                  class="flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-[#0b1f3a] hover:bg-[#102844] border border-[#243b57] transition cursor-pointer"
+                >
+                  <div class="w-7 h-7 rounded-full gold-gradient-bg flex items-center justify-center text-xs font-bold text-[#071426]">
+                    ${state.auth.user.name.charAt(0).toUpperCase()}
+                  </div>
+                  <div class="hidden sm:block text-left">
+                    <div class="text-xs font-semibold text-[#f5f3ee] leading-tight flex items-center gap-1">
+                      ${state.auth.user.name}
+                      ${state.auth.isEmailVerified ? `<span class="text-[#d6b46a]" title="Verified GLA Student">✓</span>` : ''}
+                    </div>
+                    <div class="text-[10px] text-[#aab7c8] leading-tight">${state.auth.user.email}</div>
+                  </div>
+                </button>
+                <button
+                  onclick="handleStudentLogout()"
+                  class="p-2.5 rounded-xl bg-[#0b1f3a] hover:bg-rose-950/80 border border-[#243b57] text-[#aab7c8] hover:text-rose-300 transition cursor-pointer hidden sm:flex items-center"
+                  title="Logout Session"
+                >
+                  ${Icons.LogOut}
+                </button>
+              ` : `
+                <button
+                  onclick="openAuthTab('login')"
+                  class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#aab7c8] hover:text-[#f5f3ee] hover:bg-[#0b1f3a] transition cursor-pointer"
+                >
+                  Log In
+                </button>
+                <button
+                  onclick="openAuthTab('register')"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-md transition cursor-pointer"
+                >
+                  Sign Up
+                </button>
+              `}
+            </div>
+          </div>
+
+          <!-- Mobile Navigation Row -->
+          <div class="lg:hidden border-t border-[#243b57] px-3 py-2 flex items-center justify-around overflow-x-auto gap-1 bg-[#0b1f3a]">
+            ${navItems.map(item => {
+              const active = state.activePage === item.id;
+              return `
+                <button
+                  onclick="navigateTo('${item.id}')"
+                  class="px-2.5 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                    active ? 'bg-[#2563eb] text-white' : 'text-[#aab7c8] hover:bg-[#102844]'
+                  }"
+                >
+                  ${item.icon}
+                  <span>${item.label}</span>
+                  ${item.badge ? `<span class="px-1.5 rounded-full text-[10px] bg-white/20">${item.badge}</span>` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+        </header>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 1: HOME / BROWSE LISTINGS (DARK NAVY & GOLD)
+    // ==========================================
+    function getFilteredListings() {
+      const { search, category, condition, maxPrice, sortBy } = state.filters;
+      return state.listings
+        .filter(item => {
+          const matchesSearch =
+            !search.trim() ||
+            item.title.toLowerCase().includes(search.toLowerCase()) ||
+            item.description.toLowerCase().includes(search.toLowerCase()) ||
+            item.category.toLowerCase().includes(search.toLowerCase());
+          const matchesCat = category === 'All' || item.category === category;
+          const matchesCond = condition === 'All' || item.condition === condition;
+          const matchesPrice = item.price <= Number(maxPrice);
+          return matchesSearch && matchesCat && matchesCond && matchesPrice;
+        })
+        .sort((a, b) => {
+          if (sortBy === 'price-asc') return a.price - b.price;
+          if (sortBy === 'price-desc') return b.price - a.price;
+          if (sortBy === 'popularity') return (b.rating || 4.5) - (a.rating || 4.5);
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        });
+    }
+
+    function renderProductCard(item) {
+      const isSold = item.status === 'Sold';
+      const isWishlisted = state.wishlist.includes(item.id);
+
+      return `
+        <div class="bg-[#102844] rounded-2xl border border-[#243b57] overflow-hidden flex flex-col card-hover relative group">
+          <!-- Top Thumbnail -->
+          <div class="relative h-48 bg-[#071426] cursor-pointer overflow-hidden" onclick="navigateTo('details', { listingId: '${item.id}' })">
+            <img src="${item.images[0]}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase shadow-sm ${
+                isSold ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
+              }">
+                ${item.status}
+              </span>
+              ${item.featured ? `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-[#071426]/90 text-[#d6b46a] backdrop-blur-sm border border-[#d6b46a]/40">★ Featured</span>` : ''}
+            </div>
+
+            <!-- Wishlist Heart Button -->
+            <button
+              onclick="event.stopPropagation(); toggleWishlist('${item.id}')"
+              class="absolute top-3 right-3 p-2 rounded-full bg-[#071426]/80 hover:bg-[#071426] text-[#f5f3ee] border border-[#243b57] transition cursor-pointer"
+              title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+            >
+              ${isWishlisted ? Icons.HeartFilled : Icons.Heart}
+            </button>
+
+            <div class="absolute bottom-3 right-3">
+              <span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#071426]/85 text-[#f5f3ee] border border-[#243b57] backdrop-blur-sm">
+                ${item.category}
+              </span>
+            </div>
+          </div>
+
+          <!-- Card Content -->
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-xl font-extrabold text-[#d6b46a]">${formatINR(item.price)}</span>
+                <div class="flex items-center gap-1 text-xs font-bold text-[#d6b46a] bg-[#0b1f3a] px-2 py-0.5 rounded-full border border-[#243b57]">
+                  ${Icons.Star}
+                  <span>${item.rating || '4.8'}</span>
+                  <span class="text-[#aab7c8] font-normal">(${item.reviewsCount || 12})</span>
+                </div>
+              </div>
+              <h3
+                onclick="navigateTo('details', { listingId: '${item.id}' })"
+                class="font-bold text-[#f5f3ee] hover:text-[#d6b46a] transition cursor-pointer line-clamp-2 text-sm sm:text-base mb-2"
+              >
+                ${item.title}
+              </h3>
+            </div>
+
+            <div class="pt-3 mt-2 border-t border-[#243b57]">
+              <div class="flex items-center justify-between text-xs text-[#aab7c8] mb-3">
+                <div class="flex items-center gap-1.5 truncate">
+                  <div class="w-5 h-5 rounded-full bg-[#0b1f3a] border border-[#243b57] text-[#d6b46a] font-bold flex items-center justify-center text-[10px]">
+                    ${item.seller.name.charAt(0)}
+                  </div>
+                  <span class="font-medium text-[#f5f3ee] truncate">${item.seller.name}</span>
+                  <span class="text-emerald-400 font-bold" title="Verified GLA Student">✓</span>
+                </div>
+                <span class="whitespace-nowrap">${item.dateLabel}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  onclick="addToCart('${item.id}')"
+                  ${isSold ? 'disabled' : ''}
+                  class="py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 border transition cursor-pointer ${
+                    isSold
+                      ? 'bg-[#0b1f3a] text-[#aab7c8] border-[#243b57] cursor-not-allowed'
+                      : 'bg-[#0b1f3a] hover:bg-[#102844] text-[#f5f3ee] hover:text-[#d6b46a] border-[#243b57] hover:border-[#d6b46a]'
+                  }"
+                >
+                  ${Icons.ShoppingCart}
+                  <span>${isSold ? 'Sold' : 'Add to Cart'}</span>
+                </button>
+                <button
+                  onclick="quickMessageSeller('${item.id}')"
+                  ${isSold ? 'disabled' : ''}
+                  class="py-2 px-2.5 rounded-xl text-xs font-semibold flex items-center justify-center gap-1 transition cursor-pointer ${
+                    isSold
+                      ? 'bg-[#0b1f3a] text-[#aab7c8] cursor-not-allowed'
+                      : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-md'
+                  }"
+                >
+                  ${isSold ? 'Sold' : 'Buy / Chat'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomePage() {
+      const filteredListings = getFilteredListings();
+      const featuredListings = state.listings.filter(l => l.featured && l.status === 'Available').slice(0, 4);
+      const trendingListings = state.listings.filter(l => l.trending && l.status === 'Available').slice(0, 4);
+
+      const categoryCounts = {};
+      CATEGORIES.forEach(cat => {
+        categoryCounts[cat] = cat === 'All'
+          ? state.listings.length
+          : state.listings.filter(l => l.category === cat).length;
+      });
+
+      return `
+        <!-- HERO SECTION -->
+        <section class="gradient-hero-navy text-[#f5f3ee] py-12 lg:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#243b57]">
+          <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-5">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-navy-pill text-xs font-semibold text-[#d6b46a]">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Peer-to-Peer Campus Exchange • Zero Commission • Verified @${state.auth.allowedDomain}</span>
+              </div>
+
+              <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+                Buy, Sell &amp; Discover <span class="gold-gradient-text">Within Your Campus</span>
+              </h1>
+
+              <p class="text-[#aab7c8] text-base sm:text-lg max-w-2xl leading-relaxed">
+                From bicycles and engineering textbooks to laptops, gaming gear, and hostel essentials — trade safely with verified GLA University students right outside your hostel or library.
+              </p>
+
+              <!-- Search Bar in Hero -->
+              <div class="bg-[#102844]/90 backdrop-blur-md p-2 rounded-2xl border border-[#243b57] max-w-2xl flex flex-col sm:flex-row gap-2">
+                <div class="flex-1 flex items-center gap-2.5 bg-[#0b1f3a] rounded-xl px-3.5 py-2.5 text-[#f5f3ee] border border-[#243b57]">
+                  <span class="text-[#d6b46a]">${Icons.Search}</span>
+                  <input
+                    id="hero-search-input"
+                    type="text"
+                    value="${state.filters.search}"
+                    oninput="updateFilter('search', this.value)"
+                    placeholder="Search bicycles, MacBook, Casio FX-991CW, CSE books..."
+                    class="w-full text-sm font-medium bg-transparent focus:outline-none text-[#f5f3ee] placeholder-[#aab7c8]"
+                  />
+                  ${state.filters.search ? `
+                    <button onclick="updateFilter('search', '')" class="text-xs text-[#aab7c8] hover:text-[#d6b46a] cursor-pointer">Clear</button>
+                  ` : ''}
+                </div>
+                <button
+                  onclick="document.getElementById('browse-catalog-anchor').scrollIntoView({ behavior: 'smooth' })"
+                  class="px-6 py-3 rounded-xl font-bold text-sm bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-lg shadow-blue-600/30 transition cursor-pointer whitespace-nowrap"
+                >
+                  Search Campus
+                </button>
+              </div>
+
+              <!-- Quick Demo Presets -->
+              <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+                <span class="text-[#aab7c8] font-medium">Live Demo Presets:</span>
+                <button
+                  onclick="applyBicycleDemoFilter(3500)"
+                  class="px-3 py-1.5 rounded-lg bg-[#102844] hover:bg-[#1c395e] border border-[#d6b46a]/40 text-[#d6b46a] font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  ${Icons.Bike} Bicycles under ₹3,500
+                </button>
+                <button
+                  onclick="applyBicycleDemoFilter(5000)"
+                  class="px-3 py-1.5 rounded-lg bg-[#102844] hover:bg-[#1c395e] border border-[#243b57] text-[#f5f3ee] font-semibold transition cursor-pointer"
+                >
+                  All 4 Campus Bicycles
+                </button>
+                <button
+                  onclick="resetAllFilters()"
+                  class="px-3 py-1.5 rounded-lg bg-[#0b1f3a] hover:bg-[#102844] text-[#aab7c8] transition cursor-pointer"
+                >
+                  Show All (${state.listings.length})
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Hero Highlight Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-[#102844] rounded-3xl p-5 sm:p-6 border border-[#243b57] shadow-2xl space-y-4">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <span class="text-xs uppercase tracking-wider font-bold text-[#d6b46a]">Campus Spotlight</span>
+                    <h2 class="text-lg font-bold text-[#f5f3ee]">Why GLA Students Love GLA Market</h2>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Live Demo</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <div class="text-2xl font-extrabold text-[#f5f3ee]">${state.listings.length}</div>
+                    <div class="text-xs text-[#aab7c8]">Sample Campus Listings</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <div class="text-2xl font-extrabold text-[#d6b46a]">12+</div>
+                    <div class="text-xs text-[#aab7c8]">Expanded Categories</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <div class="text-2xl font-extrabold text-[#2563eb]">@${state.auth.allowedDomain}</div>
+                    <div class="text-xs text-[#aab7c8]">Verified Student Auth</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <div class="text-2xl font-extrabold text-emerald-400">₹0 Fee</div>
+                    <div class="text-xs text-[#aab7c8]">Direct Hostel Handover</div>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                  <button
+                    onclick="navigateTo('create')"
+                    class="w-full py-3 px-4 rounded-xl font-bold text-sm gold-gradient-bg text-[#071426] hover:brightness-105 transition flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                  >
+                    ${Icons.PlusCircle}
+                    <span>Post a Campus Listing + Try AI Generator</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMOTIONAL CAMPUS BANNER -->
+        <section class="bg-gradient-to-r from-[#0b1f3a] via-[#102844] to-[#071426] text-[#f5f3ee] py-4 px-4 border-b border-[#243b57]">
+          <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm">
+            <div class="flex items-center gap-2">
+              <span class="p-1.5 rounded-lg bg-[#d6b46a] text-[#071426] font-bold">${Icons.Sparkles}</span>
+              <span class="font-bold text-[#d6b46a]">PROMO: Campus Semester Exchange Week</span>
+              <span class="text-[#aab7c8] hidden md:inline">• Get 100% direct hostel pickup with zero platform commission on all GLA Market deals.</span>
+            </div>
+            <button onclick="navigateTo('create')" class="px-3.5 py-1.5 rounded-xl font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white cursor-pointer">
+              Sell Your Textbook / Bicycle
+            </button>
+          </div>
+        </section>
+
+        <!-- MAIN MARKETPLACE CONTAINER -->
+        <main id="browse-catalog-anchor" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+          <!-- SECTION: EVERYTHING GLA STUDENTS NEED -->
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">GLA Campus Essentials</span>
+                <h2 class="text-2xl font-extrabold text-[#f5f3ee]">Everything GLA Students Need</h2>
+                <p class="text-xs sm:text-sm text-[#aab7c8]">Curated categories tailored for hostel life, labs, and semester exams</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              ${CATEGORIES.filter(c => c !== 'All').map(cat => {
+                const count = categoryCounts[cat] || 0;
+                return `
+                  <button
+                    onclick="updateFilter('category', '${cat}')"
+                    class="p-4 rounded-2xl bg-[#102844] border border-[#243b57] hover:border-[#d6b46a] transition text-left cursor-pointer flex flex-col justify-between h-28 group"
+                  >
+                    <span class="text-xs font-bold text-[#f5f3ee] group-hover:text-[#d6b46a] transition line-clamp-2">${cat}</span>
+                    <span class="text-[11px] font-semibold text-[#aab7c8]">${count} items</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- EXPLORE CATEGORIES FILTER STRIP -->
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h2 class="text-lg sm:text-xl font-extrabold text-[#f5f3ee]">Filter by Category</h2>
+                <p class="text-xs sm:text-sm text-[#aab7c8]">Click any pill below to instantly filter campus items</p>
+              </div>
+              ${state.filters.category !== 'All' || state.filters.condition !== 'All' || state.filters.maxPrice < 45000 || state.filters.search ? `
+                <button
+                  onclick="resetAllFilters()"
+                  class="text-xs font-semibold text-[#d6b46a] hover:underline cursor-pointer"
+                >
+                  Reset Active Filters
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="flex items-center gap-2 overflow-x-auto pb-2">
+              ${CATEGORIES.map(cat => {
+                const active = state.filters.category === cat;
+                return `
+                  <button
+                    onclick="updateFilter('category', '${cat}')"
+                    class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap flex items-center gap-2 border transition cursor-pointer ${
+                      active
+                        ? 'bg-[#d6b46a] text-[#071426] border-[#d6b46a] font-bold shadow-md'
+                        : 'bg-[#102844] text-[#f5f3ee] border-[#243b57] hover:border-[#d6b46a] hover:bg-[#0b1f3a]'
+                    }"
+                  >
+                    <span>${cat}</span>
+                    <span class="px-2 py-0.5 rounded-full text-[11px] ${active ? 'bg-[#071426] text-[#d6b46a]' : 'bg-[#0b1f3a] text-[#aab7c8]'}">
+                      ${categoryCounts[cat]}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+
+          <!-- FILTER & SORT CONTROL BAR -->
+          <section class="bg-[#102844] rounded-2xl border border-[#243b57] p-4 sm:p-5 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+              <!-- Search by Name -->
+              <div class="md:col-span-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-1.5">Search Product Name</label>
+                <div class="relative">
+                  <input
+                    type="text"
+                    value="${state.filters.search}"
+                    oninput="updateFilter('search', this.value)"
+                    placeholder="Type product title or keyword..."
+                    class="w-full pl-9 pr-3 py-2 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm focus:outline-none focus:border-[#d6b46a]"
+                  />
+                  <span class="absolute left-3 top-2.5 text-[#d6b46a]">${Icons.Search}</span>
+                </div>
+              </div>
+
+              <!-- Condition Filter -->
+              <div class="md:col-span-2">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-1.5">Condition</label>
+                <select
+                  onchange="updateFilter('condition', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm font-medium focus:outline-none focus:border-[#d6b46a]"
+                >
+                  ${CONDITIONS.map(c => `<option value="${c}" ${state.filters.condition === c ? 'selected' : ''}>${c === 'All' ? 'All Conditions' : c}</option>`).join('')}
+                </select>
+              </div>
+
+              <!-- Maximum Price Slider -->
+              <div class="md:col-span-3">
+                <div class="flex items-center justify-between mb-1.5">
+                  <label class="text-xs font-bold uppercase tracking-wider text-[#aab7c8]">Max Price Filter</label>
+                  <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#0b1f3a] text-[#d6b46a] border border-[#243b57]">
+                    Up to ${formatINR(state.filters.maxPrice)}
+                  </span>
+                </div>
+                <input
+                  type="range"
+                  min="500"
+                  max="45000"
+                  step="250"
+                  value="${state.filters.maxPrice}"
+                  oninput="updateFilter('maxPrice', Number(this.value))"
+                  class="w-full cursor-pointer"
+                />
+              </div>
+
+              <!-- Sort By -->
+              <div class="md:col-span-3">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-1.5">Sort By</label>
+                <select
+                  onchange="updateFilter('sortBy', this.value)"
+                  class="w-full px-3 py-2 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm font-medium focus:outline-none focus:border-[#d6b46a]"
+                >
+                  <option value="newest" ${state.filters.sortBy === 'newest' ? 'selected' : ''}>Newest First</option>
+                  <option value="popularity" ${state.filters.sortBy === 'popularity' ? 'selected' : ''}>Popularity &amp; Ratings</option>
+                  <option value="price-asc" ${state.filters.sortBy === 'price-asc' ? 'selected' : ''}>Price: Low to High</option>
+                  <option value="price-desc" ${state.filters.sortBy === 'price-desc' ? 'selected' : ''}>Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- BROWSE / RECENTLY ADDED LISTINGS GRID -->
+          <section>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+              <div>
+                <h2 class="text-xl font-extrabold text-[#f5f3ee]">
+                  ${state.filters.category === 'All' ? 'All Campus Listings' : state.filters.category + ' Listings'}
+                </h2>
+                <p class="text-xs sm:text-sm text-[#aab7c8]">
+                  Showing <span class="font-bold text-[#d6b46a]">${filteredListings.length}</span> of ${state.listings.length} items matching your filters
+                </p>
+              </div>
+            </div>
+
+            ${filteredListings.length === 0 ? `
+              <div class="bg-[#102844] rounded-3xl border border-[#243b57] p-12 text-center max-w-lg mx-auto my-4">
+                <div class="w-14 h-14 rounded-2xl bg-[#0b1f3a] text-[#d6b46a] flex items-center justify-center mx-auto mb-4 border border-[#243b57]">
+                  ${Icons.Search}
+                </div>
+                <h3 class="text-lg font-bold text-[#f5f3ee] mb-1">No campus listings match these filters</h3>
+                <p class="text-sm text-[#aab7c8] mb-5">
+                  Try increasing the maximum price slider above ${formatINR(state.filters.maxPrice)} or clearing the category/condition filters.
+                </p>
+                <button
+                  onclick="resetAllFilters()"
+                  class="px-5 py-2.5 rounded-xl text-sm font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition cursor-pointer"
+                >
+                  Reset All Filters
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                ${filteredListings.map(renderProductCard).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- TRENDING PRODUCTS SECTION -->
+          <section class="pt-4 border-t border-[#243b57]">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">High Campus Demand</span>
+                <h2 class="text-xl font-extrabold text-[#f5f3ee]">Trending Products on Campus</h2>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${trendingListings.map(renderProductCard).join('')}
+            </div>
+          </section>
+
+          <!-- FEATURED CAMPUS PICKS SECTION -->
+          <section class="pt-4 border-t border-[#243b57]">
+            <div class="flex items-center justify-between mb-5">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">Curated Student Deals</span>
+                <h2 class="text-xl font-extrabold text-[#f5f3ee]">Featured Products</h2>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${featuredListings.map(renderProductCard).join('')}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 2: CREATE / EDIT LISTING + AI GENERATOR
+    // ==========================================
+    function renderCreateListingPage() {
+      const form = state.createForm;
+      const isEditing = Boolean(state.editingListingId);
+
+      return `
+        <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8">
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">
+                ${isEditing ? 'Update Existing Listing' : 'Student Seller Studio'}
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f5f3ee]">
+                ${isEditing ? 'Edit Campus Listing' : 'Create a New Campus Listing'}
+              </h1>
+              <p class="text-sm text-[#aab7c8]">
+                List your textbook, bicycle, gadget, or hostel furniture for fellow GLA University students.
+              </p>
+            </div>
+            <button
+              onclick="navigateTo('home')"
+              class="px-3.5 py-2 rounded-xl border border-[#243b57] bg-[#0b1f3a] hover:bg-[#102844] text-xs sm:text-sm font-semibold text-[#f5f3ee] flex items-center gap-1.5 cursor-pointer"
+            >
+              ${Icons.ArrowLeft} Back
+            </button>
+          </div>
+
+          <form onsubmit="handlePublishListing(event)" class="bg-[#102844] rounded-3xl border border-[#243b57] shadow-sm p-6 sm:p-8 space-y-6">
+            <!-- Title & Category Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+              <div class="sm:col-span-8">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-2">Product Title *</label>
+                <input
+                  id="create-title"
+                  type="text"
+                  required
+                  value="${form.title}"
+                  oninput="state.createForm.title = this.value"
+                  placeholder="e.g., Hero Sprint 26T Geared Cycle or Casio FX-991CW Calculator"
+                  class="w-full px-4 py-3 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm font-medium focus:outline-none focus:border-[#d6b46a]"
+                />
+              </div>
+
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-2">Category *</label>
+                <select
+                  id="create-category"
+                  onchange="state.createForm.category = this.value"
+                  class="w-full px-4 py-3 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm font-medium focus:outline-none focus:border-[#d6b46a]"
+                >
+                  ${CATEGORIES.filter(c => c !== 'All').map(cat => `
+                    <option value="${cat}" ${form.category === cat ? 'selected' : ''}>${cat}</option>
+                  `).join('')}
+                </select>
+              </div>
+            </div>
+
+            <!-- Price & Condition Row -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-5">
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-2">Price in Indian Rupees (₹) *</label>
+                <div class="relative">
+                  <span class="absolute left-4 top-3 text-[#d6b46a] font-bold">₹</span>
+                  <input
+                    id="create-price"
+                    type="number"
+                    min="1"
+                    max="250000"
+                    required
+                    value="${form.price}"
+                    oninput="state.createForm.price = this.value"
+                    placeholder="2500"
+                    class="w-full pl-9 pr-4 py-3 rounded-xl border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] text-sm font-bold focus:outline-none focus:border-[#d6b46a]"
+                  />
+                </div>
+              </div>
+
+              <div class="sm:col-span-7">
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-2">Product Condition *</label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  ${CONDITIONS.filter(c => c !== 'All').map(cond => {
+                    const active = form.condition === cond;
+                    return `
+                      <button
+                        type="button"
+                        onclick="state.createForm.condition = '${cond}'; renderApp();"
+                        class="py-3 px-3 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                          active
+                            ? 'bg-[#d6b46a] text-[#071426] border-[#d6b46a]'
+                            : 'bg-[#0b1f3a] text-[#f5f3ee] border-[#243b57] hover:bg-[#102844]'
+                        }"
+                      >
+                        ${cond}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- AI-ASSISTED LISTING DESCRIPTION GENERATOR -->
+            <div class="rounded-2xl bg-[#0b1f3a] border border-[#243b57] p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="p-2 rounded-xl bg-[#d6b46a] text-[#071426]">${Icons.Sparkles}</span>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3 class="text-sm font-extrabold text-[#f5f3ee]">AI-Assisted Listing Description Generator</h3>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#d6b46a]/20 text-[#d6b46a] border border-[#d6b46a]/30">
+                        Frontend Demo / Mock AI
+                      </span>
+                    </div>
+                    <p class="text-xs text-[#aab7c8]">
+                      Uses your entered <strong>Title</strong>, <strong>Category</strong>, and <strong>Condition</strong> to craft a persuasive student-friendly description.
+                    </p>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onclick="generateMockAIDescription()"
+                  class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white flex items-center gap-1.5 shadow-sm transition cursor-pointer"
+                >
+                  ${Icons.Sparkles}
+                  <span>${form.aiGenerating ? 'Generating Draft...' : 'Generate Description'}</span>
+                </button>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8] mb-1.5">
+                  Editable Product Description *
+                </label>
+                <textarea
+                  id="create-description"
+                  rows="4"
+                  required
+                  oninput="state.createForm.description = this.value"
+                  placeholder="Describe usage history, accessories included, and preferred pickup spot on GLA campus (e.g. Block VII or Central Library)..."
+                  class="w-full p-3.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm leading-relaxed focus:outline-none focus:border-[#d6b46a]"
+                >${form.description}</textarea>
+              </div>
+            </div>
+
+            <!-- MULTIPLE IMAGE UPLOAD & PREVIEW -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-[#aab7c8]">Product Photos (Multiple Upload &amp; Preview) *</label>
+                  <p class="text-xs text-[#aab7c8]">Upload images from your device or add instant campus preset illustrations.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="addPresetIllustration('bicycle')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b1f3a] hover:bg-[#1c395e] border border-[#243b57] text-[#f5f3ee] cursor-pointer"
+                  >
+                    + Add Cycle Art
+                  </button>
+                  <button
+                    type="button"
+                    onclick="addPresetIllustration('laptop')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#0b1f3a] hover:bg-[#1c395e] border border-[#243b57] text-[#f5f3ee] cursor-pointer"
+                  >
+                    + Add Gadget Art
+                  </button>
+                </div>
+              </div>
+
+              <!-- File Dropzone -->
+              <label class="flex flex-col items-center justify-center border-2 border-dashed border-[#243b57] hover:border-[#d6b46a] rounded-2xl p-6 bg-[#0b1f3a]/60 hover:bg-[#0b1f3a] transition cursor-pointer">
+                <div class="text-[#d6b46a] mb-2">${Icons.Upload}</div>
+                <span class="text-sm font-bold text-[#f5f3ee]">Click to select one or more product images</span>
+                <span class="text-xs text-[#aab7c8] mt-0.5">Supports PNG, JPG, WEBP • Instant client-side preview</span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  onchange="handleImageFilesUpload(event)"
+                  class="hidden"
+                />
+              </label>
+
+              <!-- Image Previews Grid with Remove Option -->
+              ${form.images.length > 0 ? `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                  ${form.images.map((imgSrc, idx) => `
+                    <div class="relative rounded-xl overflow-hidden border border-[#243b57] bg-[#071426] h-32 group">
+                      <img src="${imgSrc}" alt="Preview ${idx + 1}" class="w-full h-full object-cover" />
+                      <span class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-white text-[10px] font-semibold">
+                        Photo #${idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onclick="removeUploadedImage(${idx})"
+                        title="Remove image"
+                        class="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center shadow hover:bg-rose-500 cursor-pointer"
+                      >
+                        ${Icons.X}
+                      </button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : `
+                <p class="text-xs text-rose-400 font-medium">Please upload at least one image or click "+ Add Cycle/Gadget Art" above.</p>
+              `}
+            </div>
+
+            <!-- Submit Bar -->
+            <div class="pt-4 border-t border-[#243b57] flex flex-wrap items-center justify-between gap-4">
+              <div class="text-xs text-[#aab7c8]">
+                Posting as verified student: <strong class="text-[#f5f3ee]">${state.auth.user.name} (${state.auth.user.email})</strong>
+              </div>
+              <div class="flex items-center gap-3">
+                <button
+                  type="button"
+                  onclick="navigateTo('home')"
+                  class="px-5 py-3 rounded-xl text-sm font-semibold border border-[#243b57] bg-[#0b1f3a] text-[#f5f3ee] hover:bg-[#1c395e] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="px-6 py-3 rounded-xl text-sm font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-lg cursor-pointer"
+                >
+                  ${isEditing ? 'Save Changes' : 'Publish Listing to Campus'}
+                </button>
+              </div>
+            </div>
+          </form>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 3: LISTING DETAILS
+    // ==========================================
+    let activeGalleryIndex = 0;
+
+    function renderListingDetailsPage() {
+      const item = state.listings.find(l => l.id === state.selectedListingId) || state.listings[0];
+      if (!item) return renderHomePage();
+
+      if (activeGalleryIndex >= item.images.length) activeGalleryIndex = 0;
+      const isSold = item.status === 'Sold';
+      const isWishlisted = state.wishlist.includes(item.id);
+      const similarItems = state.listings
+        .filter(l => l.id !== item.id && (l.category === item.category || l.status === 'Available'))
+        .slice(0, 4);
+
+      return `
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+          <!-- Breadcrumb & Back -->
+          <div class="flex items-center justify-between">
+            <button
+              onclick="navigateTo('home')"
+              class="inline-flex items-center gap-2 text-sm font-semibold text-[#f5f3ee] hover:text-[#d6b46a] cursor-pointer"
+            >
+              ${Icons.ArrowLeft}
+              <span>Back to Marketplace Listings</span>
+            </button>
+            <span class="text-xs text-[#aab7c8]">Listing ID: ${item.id}</span>
+          </div>
+
+          <!-- Product Overview Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-[#102844] rounded-3xl border border-[#243b57] p-5 sm:p-8 shadow-sm">
+            <!-- Left Image Gallery -->
+            <div class="lg:col-span-7 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden bg-[#071426] h-80 sm:h-96 border border-[#243b57]">
+                <img
+                  src="${item.images[activeGalleryIndex]}"
+                  alt="${item.title}"
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full text-xs font-extrabold uppercase tracking-wider shadow ${
+                  isSold ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
+                }">
+                  ${item.status}
+                </span>
+
+                <button
+                  onclick="toggleWishlist('${item.id}')"
+                  class="absolute top-4 right-4 p-2.5 rounded-full bg-[#071426]/90 hover:bg-[#071426] text-[#f5f3ee] border border-[#243b57] shadow transition cursor-pointer"
+                  title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+                >
+                  ${isWishlisted ? Icons.HeartFilled : Icons.Heart}
+                </button>
+              </div>
+
+              ${item.images.length > 1 ? `
+                <div class="flex items-center gap-3 overflow-x-auto pb-1">
+                  ${item.images.map((img, i) => `
+                    <button
+                      onclick="activeGalleryIndex = ${i}; renderApp();"
+                      class="w-24 h-16 rounded-xl overflow-hidden border-2 transition cursor-pointer ${
+                        i === activeGalleryIndex ? 'border-[#d6b46a] ring-2 ring-[#d6b46a]/30' : 'border-[#243b57] opacity-70 hover:opacity-100'
+                      }"
+                    >
+                      <img src="${img}" class="w-full h-full object-cover" />
+                    </button>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Right Product Meta & Actions -->
+            <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0b1f3a] text-[#d6b46a] border border-[#243b57]">${item.category}</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#0b1f3a] text-[#f5f3ee] border border-[#243b57]">Condition: ${item.condition}</span>
+                  <div class="flex items-center gap-1 text-xs font-bold text-[#d6b46a] bg-[#0b1f3a] px-2.5 py-1 rounded-full border border-[#243b57]">
+                    ${Icons.Star}
+                    <span>${item.rating || '4.8'}</span>
+                    <span class="text-[#aab7c8] font-normal">(${item.reviewsCount || 12} reviews)</span>
+                  </div>
+                </div>
+
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f5f3ee] leading-snug">
+                  ${item.title}
+                </h1>
+
+                <div class="text-3xl sm:text-4xl font-extrabold text-[#d6b46a]">
+                  ${formatINR(item.price)}
+                  <span class="text-xs font-medium text-[#aab7c8] ml-2">Campus Pickup • Zero Platform Fee</span>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-[#0b1f3a] border border-[#243b57] space-y-2">
+                  <h3 class="text-xs font-bold uppercase tracking-wider text-[#aab7c8]">Product Description</h3>
+                  <p class="text-sm text-[#f5f3ee] leading-relaxed">${item.description}</p>
+                </div>
+
+                <!-- Seller Card -->
+                <div class="p-4 rounded-2xl bg-[#071426] border border-[#243b57] text-[#f5f3ee] space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-3">
+                      <div class="w-10 h-10 rounded-full gold-gradient-bg text-[#071426] flex items-center justify-center font-bold text-sm">
+                        ${item.seller.name.charAt(0)}
+                      </div>
+                      <div>
+                        <div class="font-bold text-sm flex items-center gap-1.5">
+                          <span>${item.seller.name}</span>
+                          <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Verified GLA</span>
+                        </div>
+                        <div class="text-xs text-[#aab7c8]">${item.seller.email}</div>
+                      </div>
+                    </div>
+                    <span class="text-xs text-[#aab7c8]">${item.seller.year || 'GLA Student'}</span>
+                  </div>
+                  <div class="text-xs text-[#aab7c8] flex items-center gap-1.5 pt-1 border-t border-[#243b57]">
+                    ${Icons.MapPin}
+                    <span>Meetup / Pickup Location: <strong class="text-[#f5f3ee]">${item.seller.hostel}</strong></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="space-y-3 pt-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <button
+                    onclick="addToCart('${item.id}')"
+                    ${isSold ? 'disabled' : ''}
+                    class="py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 border transition cursor-pointer ${
+                      isSold
+                        ? 'bg-[#0b1f3a] text-[#aab7c8] border-[#243b57] cursor-not-allowed'
+                        : 'bg-[#0b1f3a] hover:bg-[#102844] text-[#d6b46a] border-[#d6b46a]/50'
+                    }"
+                  >
+                    ${Icons.ShoppingCart}
+                    <span>${isSold ? 'Sold' : 'Add to Cart'}</span>
+                  </button>
+
+                  <button
+                    onclick="sendPurchaseRequest('${item.id}')"
+                    ${isSold ? 'disabled' : ''}
+                    class="py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition cursor-pointer ${
+                      isSold
+                        ? 'bg-[#0b1f3a] text-[#aab7c8] cursor-not-allowed'
+                        : 'bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-lg'
+                    }"
+                  >
+                    ${Icons.Send}
+                    <span>${isSold ? 'Sold' : 'Purchase'}</span>
+                  </button>
+
+                  <button
+                    onclick="quickMessageSeller('${item.id}')"
+                    class="py-3.5 px-4 rounded-xl font-bold text-xs sm:text-sm border border-[#243b57] bg-[#0b1f3a] hover:bg-[#102844] text-[#f5f3ee] flex items-center justify-center gap-2 transition cursor-pointer"
+                  >
+                    ${Icons.MessageSquare}
+                    <span>Message</span>
+                  </button>
+                </div>
+
+                <div class="flex items-center justify-between pt-2">
+                  <button
+                    onclick="openReportModal('${item.id}')"
+                    class="text-xs font-semibold text-rose-400 hover:text-rose-300 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    ${Icons.Flag}
+                    <span>Report Listing to Campus Moderators</span>
+                  </button>
+                  <span class="text-xs text-[#aab7c8]">Safety Tip: Inspect item in person before UPI payment</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SIMILAR PRODUCTS SECTION -->
+          <section class="space-y-4">
+            <h2 class="text-xl font-extrabold text-[#f5f3ee]">Similar Campus Listings</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              ${similarItems.map(renderProductCard).join('')}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 4: MY LISTINGS (SELLER DASHBOARD)
+    // ==========================================
+    function renderMyListingsPage() {
+      const userEmail = state.auth.user.email;
+      const myItems = state.listings.filter(l => l.seller.email === userEmail);
+      const activeItems = myItems.filter(l => l.status === 'Available');
+      const soldItems = myItems.filter(l => l.status === 'Sold');
+
+      const totalActiveValue = activeItems.reduce((sum, i) => sum + Number(i.price), 0);
+      const totalSoldRevenue = soldItems.reduce((sum, i) => sum + Number(i.price), 0);
+
+      function renderSellerCard(item) {
+        const isSold = item.status === 'Sold';
+        return `
+          <div class="bg-[#102844] rounded-2xl border border-[#243b57] overflow-hidden flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="relative h-44 bg-[#071426]">
+                <img src="${item.images[0]}" alt="${item.title}" class="w-full h-full object-cover" />
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold uppercase ${
+                  isSold ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'
+                }">
+                  ${item.status}
+                </span>
+                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-[#071426]/85 text-[#f5f3ee] border border-[#243b57]">
+                  ${item.category}
+                </span>
+              </div>
+              <div class="p-4">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="text-lg font-extrabold text-[#d6b46a]">${formatINR(item.price)}</span>
+                  <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[#0b1f3a] text-[#aab7c8] border border-[#243b57]">${item.condition}</span>
+                </div>
+                <h3 class="font-bold text-[#f5f3ee] text-sm line-clamp-2 mb-2">${item.title}</h3>
+                <p class="text-xs text-[#aab7c8] line-clamp-2">${item.description}</p>
+              </div>
+            </div>
+
+            <div class="p-4 pt-3 border-t border-[#243b57] space-y-2">
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  onclick="startEditListing('${item.id}')"
+                  class="py-2 px-3 rounded-xl text-xs font-semibold border border-[#243b57] bg-[#0b1f3a] hover:bg-[#1c395e] text-[#f5f3ee] flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  ${Icons.Edit3} Edit Listing
+                </button>
+                <button
+                  onclick="toggleSoldStatus('${item.id}')"
+                  class="py-2 px-3 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5 cursor-pointer ${
+                    isSold
+                      ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                      : 'bg-[#2563eb] text-white hover:bg-[#1d4ed8]'
+                  }"
+                >
+                  ${Icons.Check} ${isSold ? 'Mark Available' : 'Mark as Sold'}
+                </button>
+              </div>
+              <button
+                onclick="deleteListing('${item.id}')"
+                class="w-full py-2 px-3 rounded-xl text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-800/60 flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                ${Icons.Trash2} Delete Listing
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          <!-- Header -->
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">Personal Seller Dashboard</span>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f5f3ee]">My Campus Listings</h1>
+              <p class="text-sm text-[#aab7c8]">Manage your active items, mark sold products, and track student sales.</p>
+            </div>
+            <button
+              onclick="navigateTo('create')"
+              class="px-5 py-3 rounded-xl text-sm font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-md flex items-center gap-2 cursor-pointer"
+            >
+              ${Icons.PlusCircle}
+              <span>Create New Listing</span>
+            </button>
+          </div>
+
+          <!-- Seller Statistics Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-[#102844] p-5 rounded-2xl border border-[#243b57] shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#aab7c8]">Total Listings</span>
+              <div class="text-3xl font-extrabold text-[#f5f3ee] mt-1">${myItems.length}</div>
+              <span class="text-xs text-[#aab7c8]">Linked to ${userEmail}</span>
+            </div>
+            <div class="bg-[#102844] p-5 rounded-2xl border border-[#243b57] shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">My Active Listings</span>
+              <div class="text-3xl font-extrabold text-emerald-400 mt-1">${activeItems.length}</div>
+              <span class="text-xs text-[#aab7c8]">Value: ${formatINR(totalActiveValue)}</span>
+            </div>
+            <div class="bg-[#102844] p-5 rounded-2xl border border-[#243b57] shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">My Sold Listings</span>
+              <div class="text-3xl font-extrabold text-[#d6b46a] mt-1">${soldItems.length}</div>
+              <span class="text-xs text-[#aab7c8]">Completed Campus Deals</span>
+            </div>
+            <div class="bg-[#0b1f3a] p-5 rounded-2xl text-white border border-[#243b57] shadow-sm">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">Total Earned Revenue</span>
+              <div class="text-3xl font-extrabold text-white mt-1">${formatINR(totalSoldRevenue)}</div>
+              <span class="text-xs text-[#aab7c8]">100% kept by student seller</span>
+            </div>
+          </div>
+
+          <!-- Active Listings Section -->
+          <section class="space-y-4">
+            <h2 class="text-lg font-extrabold text-[#f5f3ee] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span>My Active Listings (${activeItems.length})</span>
+            </h2>
+            ${activeItems.length === 0 ? `
+              <div class="bg-[#102844] rounded-2xl border border-[#243b57] p-8 text-center">
+                <p class="text-sm text-[#aab7c8] mb-3">You have no active listings right now.</p>
+                <button onclick="navigateTo('create')" class="px-4 py-2 rounded-xl text-xs font-bold bg-[#2563eb] text-white cursor-pointer">
+                  + Post an Item for Sale
+                </button>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${activeItems.map(renderSellerCard).join('')}
+              </div>
+            `}
+          </section>
+
+          <!-- Sold Listings Section -->
+          <section class="space-y-4 pt-4 border-t border-[#243b57]">
+            <h2 class="text-lg font-extrabold text-[#f5f3ee] flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              <span>My Sold Listings (${soldItems.length})</span>
+            </h2>
+            ${soldItems.length === 0 ? `
+              <div class="bg-[#102844] rounded-2xl border border-[#243b57] p-6 text-center text-sm text-[#aab7c8]">
+                No items marked as sold yet. Click "Mark as Sold" on any active card above to test!
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                ${soldItems.map(renderSellerCard).join('')}
+              </div>
+            `}
+          </section>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 5: CHATS (BUYER-SELLER MESSAGING)
+    // ==========================================
+    function renderChatsPage() {
+      const activeChat = state.chats.find(c => c.id === state.activeChatId) || null;
+
+      return `
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1 flex flex-col">
+          <div class="mb-4 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">Encrypted Campus Direct Messaging</span>
+              <h1 class="text-2xl font-extrabold text-[#f5f3ee]">Buyer &amp; Seller Conversations</h1>
+            </div>
+            ${activeChat ? `
+              <button
+                onclick="state.activeChatId = null; renderApp();"
+                class="text-xs font-semibold text-[#aab7c8] hover:text-[#d6b46a] underline cursor-pointer"
+              >
+                Preview Empty Chat State
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="bg-[#102844] rounded-3xl border border-[#243b57] shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[540px]">
+            <!-- Left Sidebar: Conversation List -->
+            <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#243b57] flex flex-col bg-[#0b1f3a]">
+              <div class="p-4 border-b border-[#243b57] bg-[#071426] flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#aab7c8]">Active Threads (${state.chats.length})</span>
+                <span class="text-[11px] font-semibold text-emerald-400">● Online</span>
+              </div>
+
+              <div class="divide-y divide-[#243b57] overflow-y-auto max-h-[480px]">
+                ${state.chats.map(chat => {
+                  const isSelected = activeChat && activeChat.id === chat.id;
+                  const lastMsg = chat.messages[chat.messages.length - 1];
+                  return `
+                    <button
+                      onclick="selectChatConversation('${chat.id}')"
+                      class="w-full p-4 text-left flex items-start gap-3 transition cursor-pointer ${
+                        isSelected ? 'bg-[#102844] border-l-4 border-l-[#d6b46a]' : 'hover:bg-[#102844]/60'
+                      }"
+                    >
+                      <img src="${chat.listingImage}" class="w-12 h-12 rounded-xl object-cover border border-[#243b57] flex-shrink-0" />
+                      <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between gap-1">
+                          <span class="font-bold text-sm text-[#f5f3ee] truncate">${chat.partnerName}</span>
+                          <span class="text-[10px] px-2 py-0.5 rounded-full font-bold ${
+                            chat.partnerRole === 'Seller' ? 'bg-[#2563eb]/20 text-[#60a5fa] border border-[#2563eb]/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                          }">${chat.partnerRole}</span>
+                        </div>
+                        <div class="text-xs font-semibold text-[#d6b46a] truncate mt-0.5">
+                          ${chat.listingTitle} • ${formatINR(chat.listingPrice)}
+                        </div>
+                        <p class="text-xs text-[#aab7c8] truncate mt-1">
+                          ${lastMsg ? lastMsg.text : 'No messages yet'}
+                        </p>
+                      </div>
+                      ${chat.unreadCount > 0 ? `
+                        <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#2563eb] text-white">
+                          ${chat.unreadCount}
+                        </span>
+                      ` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Right Panel: Active Conversation or Empty State -->
+            <div class="lg:col-span-8 flex flex-col justify-between bg-[#071426]">
+              ${!activeChat ? `
+                <!-- Attractive Empty Chat State -->
+                <div class="flex-1 flex flex-col items-center justify-center p-10 text-center">
+                  <div class="w-16 h-16 rounded-2xl bg-[#0b1f3a] text-[#d6b46a] flex items-center justify-center mb-4 border border-[#243b57]">
+                    ${Icons.MessageSquare}
+                  </div>
+                  <h3 class="text-lg font-extrabold text-[#f5f3ee] mb-1">Select a Campus Conversation</h3>
+                  <p class="text-sm text-[#aab7c8] max-w-md mb-5">
+                    Coordinate meetup timings outside Academic Blocks, Central Library, or Hostels directly with verified GLA University buyers and sellers.
+                  </p>
+                  <button
+                    onclick="selectChatConversation('${state.chats[0]?.id}')"
+                    class="px-5 py-2.5 rounded-xl text-xs font-bold bg-[#2563eb] text-white hover:bg-[#1d4ed8] cursor-pointer"
+                  >
+                    Open Latest Conversation
+                  </button>
+                </div>
+              ` : `
+                <!-- Linked Product Header Bar -->
+                <div class="p-4 bg-[#0b1f3a] border-b border-[#243b57] flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <img src="${activeChat.listingImage}" class="w-12 h-12 rounded-xl object-cover border border-[#243b57]" />
+                    <div>
+                      <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-sm text-[#f5f3ee]">${activeChat.partnerName}</span>
+                        <span class="text-xs text-[#aab7c8]">(${activeChat.partnerEmail})</span>
+                      </div>
+                      <div class="text-xs font-semibold text-[#d6b46a]">
+                        Linked Item: ${activeChat.listingTitle} — <strong>${formatINR(activeChat.listingPrice)}</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    onclick="navigateTo('details', { listingId: '${activeChat.listingId}' })"
+                    class="px-3 py-1.5 rounded-xl text-xs font-bold border border-[#243b57] bg-[#102844] hover:bg-[#1c395e] text-[#f5f3ee] cursor-pointer"
+                  >
+                    View Product
+                  </button>
+                </div>
+
+                <!-- Message History Stream (Visually Distinguishes Buyer vs Seller) -->
+                <div id="chat-messages-box" class="flex-1 p-5 space-y-4 overflow-y-auto max-h-[360px]">
+                  ${activeChat.messages.map(msg => {
+                    const isBuyerMe = msg.sender === 'buyer';
+                    return `
+                      <div class="flex flex-col ${isBuyerMe ? 'items-end' : 'items-start'}">
+                        <span class="text-[10px] font-bold uppercase tracking-wider mb-1 px-1 ${
+                          isBuyerMe ? 'text-[#d6b46a]' : 'text-[#aab7c8]'
+                        }">
+                          ${isBuyerMe ? `You (${state.auth.user.name} • Student Buyer/User)` : `${activeChat.partnerName} (${activeChat.partnerRole})`}
+                        </span>
+                        <div class="max-w-md px-4 py-3 rounded-2xl text-sm leading-relaxed shadow-sm ${
+                          isBuyerMe
+                            ? 'bg-[#2563eb] text-white rounded-br-xs'
+                            : 'bg-[#102844] border border-[#243b57] text-[#f5f3ee] rounded-bl-xs'
+                        }">
+                          ${msg.text}
+                        </div>
+                        <span class="text-[10px] text-[#aab7c8] mt-1 px-1">${msg.time}</span>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <!-- Message Input Form -->
+                <form onsubmit="handleSendMessage(event)" class="p-4 bg-[#0b1f3a] border-t border-[#243b57] flex items-center gap-2.5">
+                  <input
+                    id="chat-input-field"
+                    type="text"
+                    required
+                    placeholder="Write a message (e.g., Let's meet at Central Library at 4 PM)..."
+                    class="flex-1 px-4 py-3 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm focus:outline-none focus:border-[#d6b46a]"
+                  />
+                  <button
+                    type="submit"
+                    class="px-5 py-3 rounded-xl font-bold text-sm bg-[#2563eb] hover:bg-[#1d4ed8] text-white flex items-center gap-1.5 shadow-sm cursor-pointer"
+                  >
+                    ${Icons.Send}
+                    <span>Send</span>
+                  </button>
+                </form>
+              `}
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 6: REDESIGNED SPLIT-SCREEN AUTH & DASHBOARD
+    // ==========================================
+    function renderAuthPage() {
+      const { auth } = state;
+
+      return `
+        <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          <!-- Configurable Domain Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-[#102844] p-4 rounded-3xl border border-[#243b57] shadow-sm">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">GLA Student Authentication</span>
+              <h1 class="text-xl sm:text-2xl font-extrabold text-[#f5f3ee]">Welcome to GLA Market</h1>
+            </div>
+
+            <!-- Configurable Domain Input -->
+            <div class="bg-[#071426] text-white p-3 rounded-2xl flex items-center gap-2 border border-[#243b57]">
+              <label class="text-[10px] font-bold uppercase tracking-wider text-[#d6b46a]">Allowed Student Domain:</label>
+              <div class="flex items-center gap-1">
+                <span class="text-[#aab7c8] text-xs font-bold">@</span>
+                <input
+                  type="text"
+                  value="${auth.allowedDomain}"
+                  onchange="updateAllowedDomain(this.value)"
+                  class="bg-[#0b1f3a] text-[#f5f3ee] text-xs font-mono px-2 py-1 rounded border border-[#243b57] focus:outline-none focus:border-[#d6b46a] w-32"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Auth Navigation Tabs -->
+          <div class="flex items-center gap-2 border-b border-[#243b57] pb-3 overflow-x-auto">
+            ${[
+              { id: 'login', label: 'Student Login' },
+              { id: 'register', label: 'New Registration' },
+              { id: 'forgot', label: 'Forgot Password Reset' },
+              { id: 'profile', label: 'Student Dashboard & Orders' }
+            ].map(tab => `
+              <button
+                onclick="state.auth.authTab = '${tab.id}'; renderApp();"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+                  auth.authTab === tab.id
+                    ? 'bg-[#d6b46a] text-[#071426] font-bold shadow-sm'
+                    : 'bg-[#102844] border border-[#243b57] text-[#f5f3ee] hover:bg-[#0b1f3a]'
+                }"
+              >
+                ${tab.label}
+              </button>
+            `).join('')}
+          </div>
+
+          ${auth.authTab === 'login' ? `
+            <!-- REDESIGNED SPLIT-SCREEN LOGIN LAYOUT -->
+            <div class="bg-[#102844] rounded-3xl border border-[#243b57] overflow-hidden shadow-xl grid grid-cols-1 lg:grid-cols-12 min-h-[500px]">
+              <!-- Left Split: Visual Banner Panel -->
+              <div class="lg:col-span-5 gradient-hero-luxury text-white p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden">
+                <div class="space-y-4 relative z-10">
+                  <div class="w-12 h-12 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-[#d6b46a] shadow-lg">
+                    ${Icons.Store}
+                  </div>
+                  <h2 class="text-3xl font-extrabold leading-tight">
+                    Welcome to <br/><span class="gold-gradient-text">GLA Market</span>
+                  </h2>
+                  <p class="text-[#aab7c8] text-sm leading-relaxed">
+                    Your campus marketplace, all in one place. Trade laptops, bicycles, books, and hostel items safely with verified GLA University students with zero platform fee.
+                  </p>
+                </div>
+
+                <div class="pt-8 space-y-3 relative z-10 border-t border-white/10">
+                  <div class="flex items-center gap-2 text-xs text-[#d6b46a] font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span>Verified @${auth.allowedDomain} Domain Access Only</span>
+                  </div>
+                  <div class="text-[11px] text-[#aab7c8]">
+                    Mathura, Uttar Pradesh • Student Peer-to-Peer
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Split: Modern Form Panel -->
+              <div class="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-6">
+                <div>
+                  <h3 class="text-2xl font-extrabold text-[#f5f3ee]">Sign In to Your Account</h3>
+                  <p class="text-xs text-[#aab7c8] mt-1">Enter your registered <strong>@${auth.allowedDomain}</strong> student email below.</p>
+                </div>
+
+                <form onsubmit="handleStudentLogin(event)" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">University Email *</label>
+                    <input
+                      id="login-email"
+                      type="email"
+                      required
+                      value="${auth.user.email}"
+                      placeholder="student.name@${auth.allowedDomain}"
+                      class="w-full px-4 py-3 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm focus:outline-none focus:border-[#d6b46a]"
+                    />
+                  </div>
+
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <label class="block text-xs font-bold uppercase text-[#aab7c8]">Password *</label>
+                      <button
+                        type="button"
+                        onclick="state.auth.authTab = 'forgot'; renderApp();"
+                        class="text-xs font-semibold text-[#d6b46a] hover:underline cursor-pointer"
+                      >
+                        Forgot Password?
+                      </button>
+                    </div>
+                    <div class="relative">
+                      <input
+                        id="login-password"
+                        type="${state.showPasswordText ? 'text' : 'password'}"
+                        required
+                        value="••••••••••••"
+                        class="w-full pl-4 pr-10 py-3 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm focus:outline-none focus:border-[#d6b46a]"
+                      />
+                      <button
+                        type="button"
+                        onclick="state.showPasswordText = !state.showPasswordText; renderApp();"
+                        class="absolute right-3 top-3 text-[#aab7c8] hover:text-[#f5f3ee] cursor-pointer"
+                        title="Toggle Password Visibility"
+                      >
+                        ${state.showPasswordText ? Icons.EyeOff : Icons.Eye}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center justify-between text-xs pt-1">
+                    <label class="flex items-center gap-2 cursor-pointer text-[#aab7c8] font-medium">
+                      <input
+                        type="checkbox"
+                        ${auth.rememberMe ? 'checked' : ''}
+                        onchange="state.auth.rememberMe = this.checked; saveState();"
+                        class="rounded text-[#d6b46a] focus:ring-[#d6b46a]"
+                      />
+                      <span>Remember Me on this browser</span>
+                    </label>
+                    <span class="text-emerald-400 font-semibold">🔒 SSL Encrypted</span>
+                  </div>
+
+                  <button
+                    type="submit"
+                    ${state.authSubmitting ? 'disabled' : ''}
+                    class="w-full py-3.5 rounded-xl font-bold text-sm gold-gradient-bg text-[#071426] shadow-lg cursor-pointer transition flex items-center justify-center gap-2 hover:brightness-105"
+                  >
+                    ${state.authSubmitting ? Icons.Spinner : ''}
+                    <span>${state.authSubmitting ? 'Verifying Student Credentials...' : 'Sign In as Verified GLA Student'}</span>
+                  </button>
+                </form>
+
+                <div class="text-center pt-2 border-t border-[#243b57] text-xs text-[#aab7c8]">
+                  Don't have an account yet?
+                  <button onclick="state.auth.authTab = 'register'; renderApp();" class="text-[#d6b46a] font-bold hover:underline cursor-pointer ml-1">
+                    Create New Student Account
+                  </button>
+                </div>
+              </div>
+            </div>
+          ` : auth.authTab === 'register' ? `
+            <!-- REGISTRATION FORM -->
+            <div class="bg-[#102844] rounded-3xl border border-[#243b57] p-6 sm:p-8 max-w-xl mx-auto shadow-sm space-y-5">
+              <div>
+                <h2 class="text-xl font-extrabold text-[#f5f3ee]">Create GLA Student Account</h2>
+                <p class="text-xs text-[#aab7c8] mt-1">Exclusively for students with an active <strong>@${auth.allowedDomain}</strong> email ID.</p>
+              </div>
+              <form onsubmit="handleStudentRegister(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Full Name *</label>
+                    <input id="reg-name" type="text" required placeholder="e.g. Ojashvi Agrawal" class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">University Roll No *</label>
+                    <input id="reg-roll" type="text" required placeholder="e.g. 2415000892" class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm" />
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Official College Email (@${auth.allowedDomain}) *</label>
+                  <input id="reg-email" type="email" required placeholder="yourname@${auth.allowedDomain}" class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm" />
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Department &amp; Year *</label>
+                    <input id="reg-dept" type="text" required placeholder="1st Year B.Tech CSE" class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Hostel / Day Scholar *</label>
+                    <input id="reg-hostel" type="text" required placeholder="Block C Hostel / Mathura" class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm" />
+                  </div>
+                </div>
+                <!-- Password Requirements Box -->
+                <div class="p-3.5 bg-[#0b1f3a] rounded-xl border border-[#243b57] text-xs text-[#aab7c8] space-y-1">
+                  <div class="font-bold text-[#f5f3ee]">Password Requirements:</div>
+                  <div>• Must be at least 8 characters long</div>
+                  <div>• Requires official university email domain (@${auth.allowedDomain})</div>
+                </div>
+
+                <button
+                  type="submit"
+                  ${state.authSubmitting ? 'disabled' : ''}
+                  class="w-full py-3.5 rounded-xl font-bold text-sm bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-md cursor-pointer flex items-center justify-center gap-2"
+                >
+                  ${state.authSubmitting ? Icons.Spinner : ''}
+                  <span>${state.authSubmitting ? 'Creating Student Account...' : 'Register & Send Verification OTP'}</span>
+                </button>
+              </form>
+            </div>
+          ` : auth.authTab === 'forgot' ? `
+            <!-- FORGOT PASSWORD FORM -->
+            <div class="bg-[#102844] rounded-3xl border border-[#243b57] p-6 sm:p-8 max-w-lg mx-auto shadow-sm space-y-5">
+              <div>
+                <h2 class="text-xl font-extrabold text-[#f5f3ee]">Reset Student Password</h2>
+                <p class="text-xs text-[#aab7c8] mt-1">Enter your registered <strong>@${auth.allowedDomain}</strong> student email to receive a password reset OTP link.</p>
+              </div>
+              <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-4">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Student Email Address *</label>
+                  <input
+                    id="forgot-email"
+                    type="email"
+                    required
+                    value="${auth.user.email}"
+                    placeholder="student.name@${auth.allowedDomain}"
+                    class="w-full px-4 py-3 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm focus:outline-none focus:border-[#d6b46a]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  class="w-full py-3.5 rounded-xl font-bold text-sm bg-[#0b1f3a] hover:bg-[#1c395e] border border-[#243b57] text-[#f5f3ee] shadow-md cursor-pointer flex items-center justify-center gap-2"
+                >
+                  ${Icons.KeyRound}
+                  <span>Send Reset OTP Code</span>
+                </button>
+              </form>
+            </div>
+          ` : `
+            <!-- STUDENT PROFILE & ORDER HISTORY DASHBOARD -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <div class="lg:col-span-7 bg-[#102844] rounded-3xl border border-[#243b57] p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-4">
+                    <div class="w-14 h-14 rounded-2xl gold-gradient-bg text-[#071426] font-extrabold text-xl flex items-center justify-center">
+                      ${auth.user.name.charAt(0)}
+                    </div>
+                    <div>
+                      <h2 class="text-xl font-extrabold text-[#f5f3ee]">${auth.user.name}</h2>
+                      <p class="text-xs font-mono text-[#aab7c8]">${auth.user.email}</p>
+                    </div>
+                  </div>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold ${
+                    auth.isEmailVerified ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'
+                  }">
+                    ${auth.isEmailVerified ? '✓ Verified GLA Student' : 'Pending OTP Verification'}
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <span class="text-[10px] font-bold uppercase text-[#aab7c8]">University Roll Number</span>
+                    <div class="text-sm font-bold text-[#f5f3ee] mt-0.5">${auth.user.rollNo}</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <span class="text-[10px] font-bold uppercase text-[#aab7c8]">Program &amp; University</span>
+                    <div class="text-sm font-bold text-[#f5f3ee] mt-0.5">${auth.user.department}</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <span class="text-[10px] font-bold uppercase text-[#aab7c8]">Campus Pickup Zone</span>
+                    <div class="text-sm font-bold text-[#f5f3ee] mt-0.5">${auth.user.hostel}</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl bg-[#0b1f3a] border border-[#243b57]">
+                    <span class="text-[10px] font-bold uppercase text-[#aab7c8]">Session Status</span>
+                    <div class="text-sm font-bold text-emerald-400 mt-0.5">${auth.isAuthenticated ? 'Authenticated Session' : 'Guest Mode'}</div>
+                  </div>
+                </div>
+
+                <!-- Order History UI -->
+                <div class="pt-4 border-t border-[#243b57] space-y-3">
+                  <h3 class="text-sm font-extrabold text-[#f5f3ee]">Campus Order History (${state.orders.length})</h3>
+                  ${state.orders.length === 0 ? `
+                    <p class="text-xs text-[#aab7c8]">No placed orders yet.</p>
+                  ` : state.orders.map(ord => `
+                    <div class="p-4 bg-[#0b1f3a] rounded-2xl border border-[#243b57] space-y-2 text-xs">
+                      <div class="flex items-center justify-between">
+                        <span class="font-bold text-[#f5f3ee]">Order #${ord.id} • ${ord.date}</span>
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${ord.status}</span>
+                      </div>
+                      <div class="text-[#aab7c8]">
+                        ${ord.items.map(i => `${i.title} (x${i.quantity})`).join(', ')}
+                      </div>
+                      <div class="font-bold text-[#d6b46a]">Total: ${formatINR(ord.total)}</div>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="pt-3 flex flex-wrap items-center gap-3">
+                  <button
+                    onclick="handleStudentLogout()"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-800/60 flex items-center gap-1.5 cursor-pointer"
+                  >
+                    ${Icons.LogOut}
+                    <span>Logout Session</span>
+                  </button>
+                  <button
+                    onclick="toggleAuthSessionState()"
+                    class="px-4 py-2.5 rounded-xl text-xs font-bold border border-[#243b57] bg-[#0b1f3a] hover:bg-[#1c395e] text-[#f5f3ee] cursor-pointer"
+                  >
+                    ${auth.isAuthenticated ? 'Simulate Guest Mode' : 'Restore Logged-In Student Session'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Email Verification Simulator Card -->
+              <div class="lg:col-span-5 bg-[#0b1f3a] text-white rounded-3xl p-6 sm:p-7 border border-[#243b57] space-y-5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-[#d6b46a]">Email Verification Simulator</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] bg-[#071426] border border-[#243b57]">${auth.user.email}</span>
+                </div>
+                <p class="text-xs text-[#aab7c8] leading-relaxed">
+                  Test the campus OTP email verification state and protected-page guard during your presentation.
+                </p>
+
+                <div class="p-4 rounded-2xl bg-[#071426] border border-[#243b57] space-y-3">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-[#aab7c8]">Domain Check:</span>
+                    <span class="font-bold text-emerald-400">Matches @${auth.allowedDomain} ✓</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="text-[#aab7c8]">OTP Verification Status:</span>
+                    <span class="font-bold ${auth.isEmailVerified ? 'text-emerald-400' : 'text-amber-300'}">
+                      ${auth.isEmailVerified ? 'Verified (OTP Confirmed)' : 'Unverified'}
+                    </span>
+                  </div>
+                  <div class="pt-2 flex gap-2">
+                    <button
+                      onclick="state.auth.isEmailVerified = !state.auth.isEmailVerified; saveState(); showToast('Updated student email verification badge!', 'info'); renderApp();"
+                      class="w-full py-2.5 px-3 rounded-xl text-xs font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white cursor-pointer"
+                    >
+                      Toggle Verified / Unverified State
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `}
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // PAGE 7: MODERATION INTERFACE
+    // ==========================================
+    function renderModerationPage() {
+      const pendingCount = state.reports.filter(r => r.status === 'Pending Review').length;
+
+      return `
+        <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+          <div class="bg-[#102844] text-white rounded-3xl p-6 sm:p-8 border border-[#243b57] flex flex-wrap items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">
+                ${Icons.ShieldAlert}
+                <span>Exclusive Campus Moderator Console</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-[#f5f3ee]">Reported Listings &amp; Safety Queue</h1>
+              <p class="text-xs sm:text-sm text-[#aab7c8]">
+                Moderator controls are strictly isolated to this view. Approve safe listings or remove policy-violating items from the catalog.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="px-4 py-3 rounded-2xl bg-[#0b1f3a] border border-[#243b57] text-center">
+                <div class="text-2xl font-extrabold text-[#d6b46a]">${pendingCount}</div>
+                <div class="text-[11px] text-[#aab7c8]">Pending Review</div>
+              </div>
+              <div class="px-4 py-3 rounded-2xl bg-[#0b1f3a] border border-[#243b57] text-center">
+                <div class="text-2xl font-extrabold text-white">${state.reports.length}</div>
+                <div class="text-[11px] text-[#aab7c8]">Total Reports</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reported Listings Table / Cards -->
+          <div class="space-y-4">
+            ${state.reports.length === 0 ? `
+              <div class="bg-[#102844] rounded-3xl border border-[#243b57] p-12 text-center">
+                <h3 class="text-lg font-bold text-[#f5f3ee]">All clear! Zero reported listings</h3>
+                <p class="text-sm text-[#aab7c8] mt-1">You can report any product from its Listing Details page to see it appear here.</p>
+              </div>
+            ` : state.reports.map(rep => {
+              const statusBadge =
+                rep.status === 'Pending Review'
+                  ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                  : rep.status === 'Approved'
+                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
+                  : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+
+              return `
+                <div class="bg-[#102844] rounded-2xl border border-[#243b57] p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+                  <div class="flex items-start gap-4">
+                    <img src="${rep.listingImage}" class="w-24 h-20 rounded-xl object-cover border border-[#243b57] flex-shrink-0" />
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${statusBadge}">
+                          ${rep.status}
+                        </span>
+                        <span class="text-xs font-semibold text-[#aab7c8]">Report ID: ${rep.id} • ${rep.reportedAt}</span>
+                      </div>
+                      <h3 class="text-base font-extrabold text-[#f5f3ee]">
+                        ${rep.listingTitle} — <span class="text-[#d6b46a]">${formatINR(rep.listingPrice)}</span>
+                      </h3>
+                      <p class="text-xs text-rose-300 font-semibold bg-rose-950/60 border border-rose-800/60 px-2.5 py-1 rounded-lg inline-block">
+                        Report Reason: "${rep.reason}"
+                      </p>
+                      <div class="text-xs text-[#aab7c8]">
+                        Seller: <strong>${rep.listingSeller}</strong> • Reported by: <strong>${rep.reporterEmail}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Moderator Controls (Approve / Remove / Preview) -->
+                  <div class="flex flex-wrap items-center gap-2.5 w-full lg:w-auto justify-end border-t lg:border-t-0 pt-3 lg:pt-0 border-[#243b57]">
+                    <button
+                      onclick="navigateTo('details', { listingId: '${rep.listingId}' })"
+                      class="px-3.5 py-2 rounded-xl text-xs font-bold border border-[#243b57] bg-[#0b1f3a] hover:bg-[#1c395e] text-[#f5f3ee] cursor-pointer"
+                    >
+                      Preview Listing
+                    </button>
+                    <button
+                      onclick="moderateReport('${rep.id}', 'Approved')"
+                      class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1 cursor-pointer"
+                    >
+                      ${Icons.Check} Approve &amp; Keep
+                    </button>
+                    <button
+                      onclick="moderateReport('${rep.id}', 'Removed')"
+                      class="px-4 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white flex items-center gap-1 cursor-pointer"
+                    >
+                      ${Icons.Trash2} Remove Listing
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </main>
+      `;
+    }
+
+    // ==========================================
+    // MODALS: CART, WISHLIST, REPORT & SOURCE CODE
+    // ==========================================
+    function renderWishlistModal() {
+      if (!state.wishlistModalOpen) return '';
+
+      const items = state.listings.filter(l => state.wishlist.includes(l.id));
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-[#102844] rounded-3xl border border-[#243b57] max-w-xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] flex flex-col text-[#f5f3ee]">
+            <div class="flex items-center justify-between pb-3 border-b border-[#243b57]">
+              <div class="flex items-center gap-2 font-extrabold text-lg text-[#f5f3ee]">
+                <span class="p-2 rounded-xl bg-rose-950 text-rose-400 border border-rose-800">${Icons.Heart}</span>
+                <span>My Wishlist (${items.length})</span>
+              </div>
+              <button onclick="state.wishlistModalOpen = false; renderApp();" class="text-[#aab7c8] hover:text-[#f5f3ee] cursor-pointer">
+                ${Icons.X}
+              </button>
+            </div>
+
+            ${items.length === 0 ? `
+              <div class="py-12 text-center space-y-3">
+                <div class="w-16 h-16 rounded-2xl bg-[#0b1f3a] text-rose-400 flex items-center justify-center mx-auto border border-[#243b57]">
+                  ${Icons.Heart}
+                </div>
+                <h3 class="text-base font-bold text-[#f5f3ee]">Your wishlist is empty</h3>
+                <p class="text-xs text-[#aab7c8] max-w-xs mx-auto">Click the heart icon on any campus listing to save items for later.</p>
+              </div>
+            ` : `
+              <div class="overflow-y-auto space-y-3 flex-1 pr-1">
+                ${items.map(item => `
+                  <div class="flex items-center justify-between gap-3 p-3 bg-[#0b1f3a] rounded-2xl border border-[#243b57]">
+                    <img src="${item.images[0]}" class="w-14 h-14 rounded-xl object-cover border border-[#243b57] flex-shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-xs sm:text-sm font-bold text-[#f5f3ee] truncate">${item.title}</h4>
+                      <div class="text-xs text-[#aab7c8]">${item.category}</div>
+                      <div class="text-sm font-extrabold text-[#d6b46a] mt-0.5">${formatINR(item.price)}</div>
+                    </div>
+
+                    <button
+                      onclick="addToCart('${item.id}')"
+                      class="px-3 py-1.5 rounded-xl text-xs font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white cursor-pointer"
+                    >
+                      Move to Cart
+                    </button>
+                    <button
+                      onclick="toggleWishlist('${item.id}')"
+                      class="text-[#aab7c8] hover:text-rose-400 p-1 cursor-pointer"
+                      title="Remove"
+                    >
+                      ${Icons.X}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCartModal() {
+      if (!state.cartModalOpen) return '';
+
+      const cartTotal = state.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-[#102844] rounded-3xl border border-[#243b57] max-w-xl w-full p-6 shadow-2xl space-y-5 max-h-[90vh] flex flex-col text-[#f5f3ee]">
+            <div class="flex items-center justify-between pb-3 border-b border-[#243b57]">
+              <div class="flex items-center gap-2 font-extrabold text-lg text-[#f5f3ee]">
+                <span class="p-2 rounded-xl bg-[#0b1f3a] text-[#d6b46a] border border-[#243b57]">${Icons.ShoppingCart}</span>
+                <span>Campus Shopping Cart (${totalItems})</span>
+              </div>
+              <button onclick="state.cartModalOpen = false; renderApp();" class="text-[#aab7c8] hover:text-[#f5f3ee] cursor-pointer">
+                ${Icons.X}
+              </button>
+            </div>
+
+            ${state.cart.length === 0 ? `
+              <div class="py-12 text-center space-y-3">
+                <div class="w-16 h-16 rounded-2xl bg-[#0b1f3a] text-[#aab7c8] flex items-center justify-center mx-auto border border-[#243b57]">
+                  ${Icons.ShoppingCart}
+                </div>
+                <h3 class="text-base font-bold text-[#f5f3ee]">Your campus cart is empty</h3>
+                <p class="text-xs text-[#aab7c8] max-w-xs mx-auto">Browse textbooks, cycles, and gadgets to add items to your cart.</p>
+              </div>
+            ` : `
+              <!-- Cart Items List -->
+              <div class="overflow-y-auto space-y-3 flex-1 pr-1">
+                ${state.cart.map(item => `
+                  <div class="flex items-center justify-between gap-3 p-3 bg-[#0b1f3a] rounded-2xl border border-[#243b57]">
+                    <img src="${item.image}" class="w-14 h-14 rounded-xl object-cover border border-[#243b57] flex-shrink-0" />
+                    <div class="flex-1 min-w-0">
+                      <h4 class="text-xs sm:text-sm font-bold text-[#f5f3ee] truncate">${item.title}</h4>
+                      <div class="text-xs text-[#aab7c8]">Seller: ${item.seller}</div>
+                      <div class="text-sm font-extrabold text-[#d6b46a] mt-0.5">${formatINR(item.price)}</div>
+                    </div>
+
+                    <!-- Quantity Control Pill -->
+                    <div class="flex items-center gap-2 bg-[#071426] px-2 py-1 rounded-xl border border-[#243b57]">
+                      <button
+                        onclick="updateCartQuantity('${item.listingId}', -1)"
+                        class="w-6 h-6 rounded-lg bg-[#102844] hover:bg-[#1c395e] text-[#f5f3ee] font-bold text-xs flex items-center justify-center cursor-pointer"
+                      >-</button>
+                      <span class="text-xs font-extrabold text-[#d6b46a] px-1">${item.quantity}</span>
+                      <button
+                        onclick="updateCartQuantity('${item.listingId}', 1)"
+                        class="w-6 h-6 rounded-lg bg-[#102844] hover:bg-[#1c395e] text-[#f5f3ee] font-bold text-xs flex items-center justify-center cursor-pointer"
+                      >+</button>
+                    </div>
+
+                    <button
+                      onclick="removeFromCart('${item.listingId}')"
+                      class="text-[#aab7c8] hover:text-rose-400 p-1 cursor-pointer"
+                      title="Remove"
+                    >
+                      ${Icons.X}
+                    </button>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Cart Summary & Automatic Price Calculation -->
+              <div class="pt-3 border-t border-[#243b57] space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="text-[#aab7c8] font-medium">Subtotal (${totalItems} items):</span>
+                  <span class="font-extrabold text-[#d6b46a] text-lg">${formatINR(cartTotal)}</span>
+                </div>
+                <div class="flex items-center justify-between text-xs text-emerald-400 font-semibold bg-emerald-950/50 border border-emerald-800 px-3 py-2 rounded-xl">
+                  <span>GLA Campus Peer-to-Peer Discount:</span>
+                  <span>₹0 Platform Fee</span>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                  <button
+                    onclick="clearCart()"
+                    class="py-3 px-4 rounded-xl text-xs font-semibold border border-[#243b57] bg-[#0b1f3a] hover:bg-[#102844] text-[#aab7c8] cursor-pointer"
+                  >
+                    Clear Cart
+                  </button>
+                  <button
+                    onclick="handleCheckoutOrder()"
+                    class="py-3 px-4 rounded-xl text-xs font-bold bg-[#2563eb] hover:bg-[#1d4ed8] text-white shadow-md cursor-pointer"
+                  >
+                    Place Campus Order (${formatINR(cartTotal)})
+                  </button>
+                </div>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReportModal() {
+      if (!state.reportModalListingId) return '';
+      const item = state.listings.find(l => l.id === state.reportModalListingId);
+      if (!item) return '';
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-[#102844] rounded-3xl border border-[#243b57] max-w-md w-full p-6 shadow-2xl space-y-4 text-[#f5f3ee]">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2 text-rose-400 font-extrabold text-base">
+                ${Icons.Flag}
+                <span>Report Campus Listing</span>
+              </div>
+              <button onclick="state.reportModalListingId = null; renderApp();" class="text-[#aab7c8] hover:text-[#f5f3ee] cursor-pointer">
+                ${Icons.X}
+              </button>
+            </div>
+            <p class="text-xs text-[#aab7c8]">
+              Reporting: <strong class="text-[#f5f3ee]">${item.title} (${formatINR(item.price)})</strong>
+            </p>
+            <form onsubmit="submitListingReport(event)" class="space-y-4">
+              <div>
+                <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Select Reason *</label>
+                <select id="report-reason-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm">
+                  <option value="Inaccurate price or misleading condition">Inaccurate price or misleading condition</option>
+                  <option value="Seller is not responding or item already sold">Seller is not responding or item already sold</option>
+                  <option value="Prohibited item under GLA Campus guidelines">Prohibited item under GLA Campus guidelines</option>
+                  <option value="Spam or duplicate product listing">Spam or duplicate product listing</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-[#aab7c8] mb-1.5">Additional Details (Optional)</label>
+                <textarea id="report-notes" rows="2" placeholder="Add context for campus moderators..." class="w-full p-3 rounded-xl border border-[#243b57] bg-[#071426] text-[#f5f3ee] text-sm"></textarea>
+              </div>
+              <div class="flex justify-end gap-2 pt-2">
+                <button type="button" onclick="state.reportModalListingId = null; renderApp();" class="px-4 py-2 rounded-xl text-xs font-semibold border border-[#243b57] bg-[#0b1f3a] text-[#aab7c8] cursor-pointer">
+                  Cancel
+                </button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-500 text-white cursor-pointer">
+                  Submit to Moderation Queue
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    const PROJECT_SOURCE_FILES = {
+      'README.md': `# GLA MARKET — Local Student Marketplace (GLA University, Mathura)
+### SUPER 300 PROMPTATHON • Complete React + Vite + Tailwind CSS Frontend
+
+## 1. Folder Structure
+\`\`\`
+gla-market/
+├── index.html
+├── package.json
+├── vite.config.js
+├── tailwind.config.js
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── data/
+    │   └── sampleListings.js
+    ├── context/
+    │   └── MarketplaceContext.jsx
+    ├── components/
+    │   ├── Navbar.jsx
+    │   ├── ProductCard.jsx
+    │   ├── CartModal.jsx
+    │   └── AIDescriptionModal.jsx
+    └── pages/
+        ├── HomeBrowse.jsx
+        ├── CreateListing.jsx
+        ├── ListingDetails.jsx
+        ├── MyListings.jsx
+        ├── Chats.jsx
+        ├── StudentAuth.jsx
+        └── Moderation.jsx
+\`\`\`
+
+## 2. How to Run in VS Code (Local Development)
+\`\`\`bash
+# 1. Create or open project folder in VS Code terminal
+npm install
+
+# 2. Start Vite hot-reload development server
+npm run dev
+\`\`\`
+
+## 3. Future Supabase Integration Ready
+All state actions (\`listings\`, \`chats\`, \`cart\`, \`wishlist\`, \`reports\`, \`auth.allowedDomain = 'gla.ac.in'\`) are modularized so you can plug in \`@supabase/supabase-js\` client calls directly.`,
+
+      'package.json': `{
+  "name": "gla-market-super300",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.454.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "vite": "^5.4.10"
+  }
+}`,
+
+      'src/App.jsx': `import React from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { MarketplaceProvider } from './context/MarketplaceContext';
+import Navbar from './components/Navbar';
+import HomeBrowse from './pages/HomeBrowse';
+import CreateListing from './pages/CreateListing';
+import ListingDetails from './pages/ListingDetails';
+import MyListings from './pages/MyListings';
+import Chats from './pages/Chats';
+import StudentAuth from './pages/StudentAuth';
+import Moderation from './pages/Moderation';
+
+export default function App() {
+  return (
+    <MarketplaceProvider>
+      <Router>
+        <div className="min-h-screen flex flex-col bg-[#071426] text-[#f5f3ee]">
+          <Navbar />
+          <Routes>
+            <Route path="/" element={<HomeBrowse />} />
+            <Route path="/create" element={<CreateListing />} />
+            <Route path="/listing/:id" element={<ListingDetails />} />
+            <Route path="/my-listings" element={<MyListings />} />
+            <Route path="/chats" element={<Chats />} />
+            <Route path="/auth" element={<StudentAuth />} />
+            <Route path="/moderation" element={<Moderation />} />
+          </Routes>
+        </div>
+      </Router>
+    </MarketplaceProvider>
+  );
+}`
+    };
+
+    function renderCodeModal() {
+      if (!state.codeModalOpen) return '';
+      const currentCode = PROJECT_SOURCE_FILES[state.activeCodeTab] || '';
+
+      return `
+        <div class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4">
+          <div class="bg-[#0b1f3a] text-white rounded-3xl border border-[#243b57] max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[88vh]">
+            <div class="p-4 sm:px-6 border-b border-[#243b57] flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <span class="p-2 rounded-xl bg-[#2563eb] text-white">${Icons.Code2}</span>
+                <div>
+                  <h3 class="font-extrabold text-base text-[#f5f3ee]">React + Vite + Tailwind Project Structure &amp; Setup</h3>
+                  <p class="text-xs text-[#aab7c8]">Ready for VS Code (<code class="text-[#d6b46a]">npm install &amp;&amp; npm run dev</code>)</p>
+                </div>
+              </div>
+              <button onclick="state.codeModalOpen = false; renderApp();" class="text-[#aab7c8] hover:text-white cursor-pointer">
+                ${Icons.X}
+              </button>
+            </div>
+
+            <div class="px-6 pt-3 border-b border-[#243b57] flex items-center justify-between gap-2 bg-[#071426]">
+              <div class="flex items-center gap-2">
+                ${Object.keys(PROJECT_SOURCE_FILES).map(tab => `
+                  <button
+                    onclick="state.activeCodeTab = '${tab}'; renderApp();"
+                    class="px-3.5 py-2 rounded-t-xl text-xs font-mono font-bold cursor-pointer ${
+                      state.activeCodeTab === tab ? 'bg-[#102844] text-[#d6b46a] border-t border-x border-[#243b57]' : 'text-[#aab7c8] hover:text-white'
+                    }"
+                  >
+                    ${tab}
+                  </button>
+                `).join('')}
+              </div>
+              <button
+                onclick="copyCodeSnippet()"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#2563eb] hover:bg-[#1d4ed8] text-white flex items-center gap-1.5 mb-1.5 cursor-pointer"
+              >
+                ${Icons.Copy} Copy File
+              </button>
+            </div>
+
+            <pre class="p-6 text-xs font-mono text-[#f5f3ee] overflow-auto flex-1 leading-relaxed bg-[#071426]">${currentCode.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // ACTION HANDLERS
+    // ==========================================
+    function updateFilter(key, value) {
+      state.filters[key] = value;
+      saveState();
+      renderApp();
+    }
+
+    function applyBicycleDemoFilter(maxINR) {
+      state.filters.category = 'Bicycles';
+      state.filters.condition = 'All';
+      state.filters.search = '';
+      state.filters.maxPrice = maxINR;
+      state.filters.sortBy = 'price-asc';
+      saveState();
+      showToast(`Filtered Bicycles up to ${formatINR(maxINR)}!`, 'info');
+      renderApp();
+      const anchor = document.getElementById('browse-catalog-anchor');
+      if (anchor) anchor.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      state.filters = {
+        search: '',
+        category: 'All',
+        condition: 'All',
+        maxPrice: 45000,
+        sortBy: 'newest'
+      };
+      saveState();
+      showToast('All marketplace filters reset.', 'info');
+      renderApp();
+    }
+
+    function generateMockAIDescription() {
+      const { title, category, condition } = state.createForm;
+      const itemName = title.trim() || `Campus ${category} Item`;
+      state.createForm.aiGenerating = true;
+      renderApp();
+
+      setTimeout(() => {
+        state.createForm.aiGenerating = false;
+        state.createForm.description = `[AI-Generated Campus Draft] Selling my ${condition.toLowerCase()}-condition ${itemName} (${category}). Carefully maintained and used inside GLA University campus. Works flawlessly with zero issues. Ideal for students looking for a reliable deal without paying full retail price. Available for quick inspection and handover near Central Library or Academic Block VII!`;
+        saveState();
+        showToast('AI-Assisted description generated! Feel free to customize it.', 'success');
+        renderApp();
+      }, 350);
+    }
+
+    function handleImageFilesUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          state.createForm.images.push(e.target.result);
+          saveState();
+          renderApp();
+        };
+        reader.readAsDataURL(file);
+      });
+      showToast(`Added ${files.length} image preview(s)!`, 'success');
+    }
+
+    function addPresetIllustration(type) {
+      const title = state.createForm.title.trim() || (type === 'bicycle' ? 'Campus Geared Cycle' : 'Student Tech Gadget');
+      const art = createProductArt(title, `Condition: ${state.createForm.condition} • GLA Campus`, type === 'bicycle' ? 'bicycle1' : 'laptop1', type);
+      state.createForm.images.push(art);
+      saveState();
+      showToast('Added illustrated product card preview!', 'info');
+      renderApp();
+    }
+
+    function removeUploadedImage(idx) {
+      state.createForm.images.splice(idx, 1);
+      saveState();
+      renderApp();
+    }
+
+    function handlePublishListing(event) {
+      event.preventDefault();
+      const { title, category, condition, price, description, images } = state.createForm;
+      if (!title.trim() || !price || Number(price) <= 0) {
+        showToast('Please enter a valid title and positive INR price.', 'error');
+        return;
+      }
+      if (images.length === 0) {
+        showToast('Please include at least one product image.', 'error');
+        return;
+      }
+
+      if (state.editingListingId) {
+        const idx = state.listings.findIndex(l => l.id === state.editingListingId);
+        if (idx !== -1) {
+          state.listings[idx] = {
+            ...state.listings[idx],
+            title: title.trim(),
+            category,
+            condition,
+            price: Number(price),
+            description: description.trim(),
+            images: [...images]
+          };
+        }
+        state.editingListingId = null;
+        showToast('Listing updated successfully!', 'success');
+      } else {
+        const newListing = {
+          id: 'gla-item-' + Date.now(),
+          title: title.trim(),
+          category,
+          condition,
+          price: Number(price),
+          rating: 4.8,
+          reviewsCount: 1,
+          status: 'Available',
+          featured: true,
+          trending: true,
+          createdAt: new Date().toISOString(),
+          dateLabel: 'Just now',
+          seller: {
+            name: state.auth.user.name,
+            email: state.auth.user.email,
+            hostel: state.auth.user.hostel,
+            year: state.auth.user.department,
+            verified: state.auth.isEmailVerified
+          },
+          description: description.trim(),
+          images: [...images]
+        };
+        state.listings.unshift(newListing);
+        showToast('Listing published to GLA Market!', 'success');
+      }
+
+      state.createForm = {
+        title: '',
+        category: 'Laptops & Electronics',
+        condition: 'Like New',
+        price: '',
+        description: '',
+        images: [createProductArt('Campus Listing Preview', 'Ready to Publish on GLA Market', 'laptop2', 'laptop')],
+        aiGenerating: false
+      };
+      saveState();
+      navigateTo('mylistings');
+    }
+
+    function startEditListing(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+      state.editingListingId = item.id;
+      state.createForm = {
+        title: item.title,
+        category: item.category,
+        condition: item.condition,
+        price: item.price,
+        description: item.description,
+        images: [...item.images],
+        aiGenerating: false
+      };
+      navigateTo('create', { keepEdit: true });
+    }
+
+    function toggleSoldStatus(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+      item.status = item.status === 'Sold' ? 'Available' : 'Sold';
+      saveState();
+      showToast(`Marked "${item.title}" as ${item.status}!`, 'success');
+      renderApp();
+    }
+
+    function deleteListing(listingId) {
+      state.listings = state.listings.filter(l => l.id !== listingId);
+      saveState();
+      showToast('Listing removed from your seller dashboard.', 'info');
+      renderApp();
+    }
+
+    function quickMessageSeller(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+
+      let existingChat = state.chats.find(c => c.listingId === item.id);
+      if (!existingChat) {
+        existingChat = {
+          id: 'chat-' + Date.now(),
+          listingId: item.id,
+          listingTitle: item.title,
+          listingPrice: item.price,
+          listingImage: item.images[0],
+          partnerName: item.seller.name,
+          partnerRole: 'Seller',
+          partnerEmail: item.seller.email,
+          unreadCount: 0,
+          messages: [
+            {
+              id: 'msg-' + Date.now(),
+              sender: 'buyer',
+              text: `Hi ${item.seller.name}! I'm interested in your "${item.title}" listed for ${formatINR(item.price)}. Is it available for inspection on campus?`,
+              time: 'Just now'
+            }
+          ]
+        };
+        state.chats.unshift(existingChat);
+      }
+      saveState();
+      navigateTo('chats', { chatId: existingChat.id });
+    }
+
+    function sendPurchaseRequest(listingId) {
+      const item = state.listings.find(l => l.id === listingId);
+      if (!item) return;
+      quickMessageSeller(listingId);
+      showToast(`Purchase request sent to ${item.seller.name} (${formatINR(item.price)})!`, 'success');
+    }
+
+    function selectChatConversation(chatId) {
+      state.activeChatId = chatId;
+      const chat = state.chats.find(c => c.id === chatId);
+      if (chat) chat.unreadCount = 0;
+      saveState();
+      renderApp();
+    }
+
+    function handleSendMessage(event) {
+      event.preventDefault();
+      const input = document.getElementById('chat-input-field');
+      if (!input || !input.value.trim()) return;
+      const text = input.value.trim();
+
+      const chat = state.chats.find(c => c.id === state.activeChatId);
+      if (!chat) return;
+
+      chat.messages.push({
+        id: 'm-' + Date.now(),
+        sender: 'buyer',
+        text,
+        time: 'Just now'
+      });
+      input.value = '';
+      saveState();
+      renderApp();
+
+      // Auto-reply simulation from campus partner
+      setTimeout(() => {
+        chat.messages.push({
+          id: 'm-reply-' + Date.now(),
+          sender: 'seller',
+          text: `Sounds good! Let's meet near ${state.auth.user.hostel || 'Central Library'} today. Bring your GLA ID card!`,
+          time: 'Just now'
+        });
+        saveState();
+        renderApp();
+      }, 650);
+    }
+
+    function openReportModal(listingId) {
+      state.reportModalListingId = listingId;
+      renderApp();
+    }
+
+    function submitListingReport(event) {
+      event.preventDefault();
+      const item = state.listings.find(l => l.id === state.reportModalListingId);
+      if (!item) return;
+      const reasonSelect = document.getElementById('report-reason-select');
+      const notes = document.getElementById('report-notes');
+      const reasonText = reasonSelect.value + (notes && notes.value.trim() ? ` (${notes.value.trim()})` : '');
+
+      state.reports.unshift({
+        id: 'rep-' + Date.now().toString().slice(-4),
+        listingId: item.id,
+        listingTitle: item.title,
+        listingPrice: item.price,
+        listingCategory: item.category,
+        listingSeller: item.seller.email,
+        listingImage: item.images[0],
+        reason: reasonText,
+        reporterEmail: state.auth.user.email,
+        reportedAt: 'Just now',
+        status: 'Pending Review'
+      });
+      state.reportModalListingId = null;
+      saveState();
+      showToast('Report submitted! Opening Moderation Queue so you can review it.', 'info');
+      navigateTo('moderation');
+    }
+
+    function moderateReport(reportId, decision) {
+      const rep = state.reports.find(r => r.id === reportId);
+      if (!rep) return;
+      rep.status = decision;
+      if (decision === 'Removed') {
+        state.listings = state.listings.filter(l => l.id !== rep.listingId);
+        showToast(`Listing "${rep.listingTitle}" removed from marketplace.`, 'error');
+      } else {
+        showToast(`Listing "${rep.listingTitle}" approved and kept live.`, 'success');
+      }
+      saveState();
+      renderApp();
+    }
+
+    function openAuthTab(tab) {
+      state.auth.authTab = tab;
+      navigateTo('auth');
+    }
+
+    function updateAllowedDomain(newDomain) {
+      const cleaned = newDomain.replace(/^@+/, '').trim() || 'gla.ac.in';
+      state.auth.allowedDomain = cleaned;
+      saveState();
+      showToast(`Allowed student email domain updated to @${cleaned}`, 'info');
+      renderApp();
+    }
+
+    function handleStudentLogin(event) {
+      event.preventDefault();
+      const emailInput = document.getElementById('login-email');
+      const email = emailInput ? emailInput.value.trim().toLowerCase() : '';
+      const requiredSuffix = '@' + state.auth.allowedDomain.toLowerCase();
+
+      if (!email.endsWith(requiredSuffix)) {
+        showToast(`Access Restricted: Email must end with ${requiredSuffix}`, 'error');
+        return;
+      }
+
+      state.authSubmitting = true;
+      renderApp();
+
+      setTimeout(() => {
+        state.authSubmitting = false;
+        state.auth.isAuthenticated = true;
+        state.auth.isEmailVerified = true;
+        state.auth.user.email = email;
+        state.auth.authTab = 'profile';
+        saveState();
+        showToast(`Welcome back, ${state.auth.user.name}! Signed in successfully.`, 'success');
+        renderApp();
+      }, 400);
+    }
+
+    function handleStudentRegister(event) {
+      event.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const rollNo = document.getElementById('reg-roll').value.trim();
+      const email = document.getElementById('reg-email').value.trim().toLowerCase();
+      const department = document.getElementById('reg-dept').value.trim();
+      const hostel = document.getElementById('reg-hostel').value.trim();
+
+      const requiredSuffix = '@' + state.auth.allowedDomain.toLowerCase();
+      if (!email.endsWith(requiredSuffix)) {
+        showToast(`Registration Blocked: Only ${requiredSuffix} student emails are permitted!`, 'error');
+        return;
+      }
+
+      state.authSubmitting = true;
+      renderApp();
+
+      setTimeout(() => {
+        state.authSubmitting = false;
+        state.auth.user = { name, rollNo, email, department, hostel };
+        state.auth.isAuthenticated = true;
+        state.auth.isEmailVerified = true;
+        state.auth.authTab = 'profile';
+        saveState();
+        showToast(`Student account created & verified for ${email}!`, 'success');
+        renderApp();
+      }, 450);
+    }
+
+    function handleForgotPasswordSubmit(event) {
+      event.preventDefault();
+      const email = document.getElementById('forgot-email').value.trim().toLowerCase();
+      const requiredSuffix = '@' + state.auth.allowedDomain.toLowerCase();
+      if (!email.endsWith(requiredSuffix)) {
+        showToast(`Password Reset Blocked: Email must end with ${requiredSuffix}`, 'error');
+        return;
+      }
+      showToast(`Password reset OTP code sent to ${email}! Check student inbox.`, 'success');
+      state.auth.authTab = 'login';
+      saveState();
+      renderApp();
+    }
+
+    function handleStudentLogout() {
+      state.auth.isAuthenticated = false;
+      saveState();
+      showToast('Logged out successfully.', 'info');
+      renderApp();
+    }
+
+    function toggleAuthSessionState() {
+      state.auth.isAuthenticated = !state.auth.isAuthenticated;
+      saveState();
+      showToast(state.auth.isAuthenticated ? 'Session restored!' : 'Logged out to guest preview mode.', 'info');
+      renderApp();
+    }
+
+    function openCodeModal() {
+      state.codeModalOpen = true;
+      renderApp();
+    }
+
+    function copyCodeSnippet() {
+      const code = PROJECT_SOURCE_FILES[state.activeCodeTab] || '';
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(code);
+      }
+      showToast(`Copied ${state.activeCodeTab} to clipboard!`, 'success');
+    }
+
+    // ==========================================
+    // FOOTER & TOAST CONTAINER (DARK NAVY THEME)
+    // ==========================================
+    function renderFooter() {
+      return `
+        <footer class="bg-[#040714] text-[#aab7c8] border-t border-[#243b57] mt-auto">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3">
+              <div class="w-8 h-8 rounded-lg gold-gradient-bg text-[#071426] flex items-center justify-center font-bold">
+                G
+              </div>
+              <div>
+                <span class="font-bold text-[#f5f3ee]">GLA MARKET</span> • Local Student Marketplace — GLA University, Mathura
+                <p class="text-[11px] text-[#aab7c8]">SUPER 300 PROMPTATHON Project • Sample Data &amp; Mock AI Demo</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-4">
+              <button onclick="navigateTo('home')" class="hover:text-[#d6b46a] cursor-pointer">Browse Catalog</button>
+              <button onclick="navigateTo('create')" class="hover:text-[#d6b46a] cursor-pointer">Sell Item</button>
+              <button onclick="navigateTo('mylistings')" class="hover:text-[#d6b46a] cursor-pointer">My Listings</button>
+              <button onclick="navigateTo('chats')" class="hover:text-[#d6b46a] cursor-pointer">Chats</button>
+              <button onclick="navigateTo('moderation')" class="hover:text-[#d6b46a] cursor-pointer">Moderation</button>
+              <button onclick="openCodeModal()" class="text-[#d6b46a] hover:underline font-semibold cursor-pointer">React + Vite Source</button>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    function renderToasts() {
+      if (!state.toasts.length) return '';
+      return `
+        <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+          ${state.toasts.map(t => {
+            const colors =
+              t.type === 'error'
+                ? 'bg-rose-900 text-white border border-rose-700'
+                : t.type === 'info'
+                ? 'bg-[#0b1f3a] text-[#f5f3ee] border border-[#243b57]'
+                : 'bg-emerald-800 text-white border border-emerald-600';
+            return `
+              <div class="toast-enter pointer-events-auto px-4 py-3 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 ${colors}">
+                <span>${t.message}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // MAIN RENDER LOOP
+    // ==========================================
+    function renderApp() {
+      const root = document.getElementById('app');
+      if (!root) return;
+
+      let pageHTML = '';
+      if (state.activePage === 'home') pageHTML = renderHomePage();
+      else if (state.activePage === 'create') pageHTML = renderCreateListingPage();
+      else if (state.activePage === 'details') pageHTML = renderListingDetailsPage();
+      else if (state.activePage === 'mylistings') pageHTML = renderMyListingsPage();
+      else if (state.activePage === 'chats') pageHTML = renderChatsPage();
+      else if (state.activePage === 'auth') pageHTML = renderAuthPage();
+      else if (state.activePage === 'moderation') pageHTML = renderModerationPage();
+      else pageHTML = renderHomePage();
+
+      root.innerHTML = `
+        ${renderNavbar()}
+        <div class="flex-1 flex flex-col">
+          ${pageHTML}
+        </div>
+        ${renderFooter()}
+        ${renderCartModal()}
+        ${renderWishlistModal()}
+        ${renderReportModal()}
+        ${renderCodeModal()}
+        ${renderToasts()}
+      `;
+    }
+
+    // Initialize Application
+    renderApp();
+  </script>
+</body>
+</html>
